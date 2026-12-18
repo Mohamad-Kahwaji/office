@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>إنشاء أدمن</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<link href="CreateAdmin.css" rel="stylesheet"/></head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-scrim/50 z-40 hidden lg:hidden" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+<!-- Permanent Right-Side Navigation Sidebar -->
+<aside class="fixed lg:static inset-y-0 right-0 z-50 w-64 shrink-0 bg-primary text-on-primary min-h-[1024px] flex flex-col justify-between transition-transform duration-surface-enter translate-x-full lg:translate-x-0" data-stitch-vh="min-h-[1024px]===min-h-screen" id="app-sidebar">
+<div class="flex flex-col">
+<!-- Platform Brand -->
+<div class="h-16 px-gutter-md border-b border-primary-container flex items-center justify-between gap-gutter-sm">
+<div class="flex items-center gap-gutter-sm">
+<div class="w-9 h-9 rounded bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-headline-md">account_balance</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline text-title-md text-on-primary leading-tight" data-design-text-token="title-md">منصة الثقافة المؤسسية</span>
+<span class="font-mono text-label-sm text-inverse-primary" data-design-text-token="label-sm">Institutional Culture Hub</span>
+</div>
+</div>
+<button aria-label="إغلاق القائمة" class="lg:hidden text-on-primary p-1 rounded hover:bg-primary-container" onclick="toggleSidebar()" type="button">
+<span aria-hidden="true" class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Organizational Scope Pill -->
+<div class="px-gutter-md py-gutter-sm border-b border-primary-container bg-primary-container/50">
+<div class="flex items-center justify-between text-on-primary-container">
+<span class="font-label text-label-sm" data-design-text-token="label-sm">النطاق: إدارة الثقافة المؤسسية</span>
+<span aria-hidden="true" class="material-symbols-outlined text-label-lg">corporate_fare</span>
+</div>
+</div>
+<!-- 10 Navigation Items -->
+<nav aria-label="القائمة الرئيسية" class="p-gutter-sm flex flex-col gap-gutter-xs">
+<a aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg" href="../executive-dashboard/ExecutiveDashboard.html">
+<span aria-hidden="true" class="material-symbols-outlined text-headline-sm">dashboard</span>
+<span data-design-text-token="label-lg">لوحة التحكم الرئيسية</span>
+</a>
+<a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors duration-state-change font-label text-label-lg" href="../talent-bank/TalentBank.html">
+<span aria-hidden="true" class="material-symbols-outlined text-headline-sm">groups</span>
+<span data-design-text-token="label-lg">بنك الكفاءات</span>
+</a>
+<a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors duration-state-change font-label text-label-lg" href="../projects-programs-bank/ProjectsProgramsBank.html">
+<span aria-hidden="true" class="material-symbols-outlined text-headline-sm">folder_managed</span>
+<span data-design-text-token="label-lg">بنك المشاريع والبرامج</span>
+</a>
+<a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors duration-state-change font-label text-label-lg" href="#work-reports" onclick="showModuleNotice('تقارير العمل')">
+<span aria-hidden="true" class="material-symbols-outlined text-headline-sm">assessment</span>
+<span data-design-text-token="label-lg">تقارير العمل</span>
+</a>
+<a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors duration-state-change font-label text-label-lg" href="#media-studio" onclick="showModuleNotice('الاستوديو الإعلامي')">
+<span aria-hidden="true" class="material-symbols-outlined text-headline-sm">perm_media</span>
+<span data-design-text-token="label-lg">الاستوديو الإعلامي</span>
+</a>
+<a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors duration-state-change font-label text-label-lg" href="../task-management/TaskManagement.html">
+<span aria-hidden="true" class="material-symbols-outlined text-headline-sm">task_alt</span>
+<span data-design-text-token="label-lg">إدارة المهام</span>
+</a>
+<div class="my-gutter-xs border-t border-primary-container"></div>
+<a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors duration-state-change font-label text-label-lg" href="#user-management" onclick="showModuleNotice('إدارة المستخدمين')">
+<span aria-hidden="true" class="material-symbols-outlined text-headline-sm">manage_accounts</span>
+<span data-design-text-token="label-lg">إدارة المستخدمين</span>
+</a>
+<a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors duration-state-change font-label text-label-lg" href="#roles-permissions" onclick="showModuleNotice('الأدوار والصلاحيات')">
+<span aria-hidden="true" class="material-symbols-outlined text-headline-sm">admin_panel_settings</span>
+<span data-design-text-token="label-lg">الأدوار والصلاحيات</span>
+</a>
+<a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors duration-state-change font-label text-label-lg" href="#activity-log" onclick="showModuleNotice('سجل النشاطات')">
+<span aria-hidden="true" class="material-symbols-outlined text-headline-sm">history</span>
+<span data-design-text-token="label-lg">سجل النشاطات</span>
+</a>
+<a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors duration-state-change font-label text-label-lg" href="#institutional-settings" onclick="showModuleNotice('إعدادات المؤسسة')">
+<span aria-hidden="true" class="material-symbols-outlined text-headline-sm">settings</span>
+<span data-design-text-token="label-lg">إعدادات المؤسسة</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="p-gutter-md border-t border-primary-container">
+<div class="flex items-center justify-between text-on-primary-container">
+<span class="font-mono text-label-sm" data-design-text-token="label-sm">v2.4 • Enterprise</span>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">بنية موحدة قابلة للتوسع</span>
+</div>
+</div>
+</aside>
+<!-- Main Workspace Column -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- Global Top Header -->
+<header class="sticky top-0 z-30 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+<div class="flex items-center gap-gutter-md flex-1">
+<button aria-label="فتح القائمة الجانبية" class="lg:hidden p-2 rounded border border-outline-variant text-on-surface hover:bg-surface-container-low" onclick="toggleSidebar()" type="button">
+<span aria-hidden="true" class="material-symbols-outlined">menu</span>
+</button>
+<!-- Global Search -->
+<div class="relative w-full max-w-md">
+<span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 text-headline-sm">search</span>
+<input class="w-full pr-10 pl-3 py-2 bg-surface-container-low border border-outline-variant rounded text-body-md text-on-surface placeholder:text-outline focus:bg-surface-container-lowest focus:border-secondary focus:ring-1 focus:ring-secondary" placeholder="بحث شامل في الكفاءات، المشاريع، التقارير، والمهام..." type="search"/>
+</div>
+</div>
+<!-- Header Actions: Notification Center, User Profile, Role, Logout -->
+<div class="flex items-center gap-gutter-md">
+<!-- Notification Center -->
+<div class="relative">
+<button aria-label="مركز الإشعارات" class="relative p-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change" onclick="toggleNotifications()" type="button">
+<span aria-hidden="true" class="material-symbols-outlined">notifications</span>
+</button>
+<!-- Notifications Dropdown -->
+<div class="hidden absolute left-0 mt-2 w-80 bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm z-40 overflow-hidden" id="notif-dropdown">
+<div class="px-gutter-md py-gutter-sm bg-surface-container-low border-b border-outline-variant flex items-center justify-between">
+<span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">مركز الإشعارات</span>
+<span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">4 غير مقروءة</span>
+</div>
+<p class="p-gutter-md text-body-sm text-on-surface-variant">لا توجد إشعارات</p></div>
+</div>
+<div class="h-8 w-px bg-outline-variant hidden sm:block"></div>
+<!-- Current User Profile & Role -->
+<div class="hidden sm:flex items-center gap-gutter-sm">
+<div class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-headline text-label-lg shrink-0">ن ق</div>
+<div class="flex flex-col">
+<span class="font-label text-label-lg text-on-surface leading-tight" data-design-text-token="label-lg">—</span>
+<span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">سوبر أدمن</span>
+</div>
+</div>
+<!-- Logout Button -->
+<a class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-outline-variant text-on-surface-variant hover:bg-error-container hover:text-on-error-container hover:border-error transition-colors duration-state-change font-label text-label-md" href="../auth/Login.html" title="تسجيل الخروج">
+<span aria-hidden="true" class="material-symbols-outlined text-headline-sm">logout</span>
+<span class="hidden md:inline" data-design-text-token="label-md">تسجيل الخروج</span>
+</a>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 p-gutter-md lg:p-gutter-lg pb-24 max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg flex flex-col gap-gutter-lg"><h1 class="font-headline text-headline-lg text-primary">إنشاء أدمن جديد</h1><form action="/super-admin/admins" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg grid md:grid-cols-2 gap-gutter-md max-w-3xl" method="post"><label class="flex flex-col gap-gutter-xs text-label-md text-on-surface">الاسم الكامل<input autocomplete="name" class="w-full rounded border-outline-variant text-body-md" name="name" required="" type="text"/></label><label class="flex flex-col gap-gutter-xs text-label-md text-on-surface">البريد الإلكتروني<input autocomplete="email" class="w-full rounded border-outline-variant text-body-md" name="email" required="" type="email"/></label><label class="flex flex-col gap-gutter-xs text-label-md text-on-surface">رقم الهاتف<input autocomplete="tel" class="w-full rounded border-outline-variant text-body-md" name="phone" required="" type="tel"/></label><label class="flex flex-col gap-gutter-xs text-label-md">المديرية<select class="rounded border-outline-variant text-body-md" name="directorate_id" required=""><option value="">اختر المديرية</option></select></label><label class="flex flex-col gap-gutter-xs text-label-md text-on-surface">كلمة المرور<input autocomplete="new-password" class="w-full rounded border-outline-variant text-body-md" minlength="8" name="password" required="" type="password"/></label><label class="flex flex-col gap-gutter-xs text-label-md text-on-surface">تأكيد كلمة المرور<input autocomplete="new-password" class="w-full rounded border-outline-variant text-body-md" minlength="8" name="password_confirmation" required="" type="password"/></label><div class="md:col-span-2 flex gap-gutter-sm"><button class="w-full py-gutter-sm rounded bg-primary text-on-primary text-label-lg" type="submit">إنشاء الأدمن</button><a class="px-gutter-lg py-gutter-sm rounded border border-outline-variant text-label-lg" href="SuperAdmin.html">إلغاء</a></div></form></main>
+</div>
+</div>
+<!-- Lightweight Toast for Placeholder Modules -->
+<div class="hidden fixed bottom-6 left-6 z-50 bg-primary text-on-primary px-gutter-lg py-gutter-md rounded-lg shadow-sm flex items-center gap-gutter-sm" id="module-toast">
+<span aria-hidden="true" class="material-symbols-outlined text-secondary-container">info</span>
+<span class="font-body text-body-md" data-design-text-token="body-md" id="module-toast-text"></span>
+</div>
+<script src="SuperAdmin.js"></script></body></html>
