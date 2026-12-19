@@ -30,7 +30,7 @@ class AuthController extends Controller
         foreach ($guards as $guard => $route) {
             if (Auth::guard($guard)->attempt($login, $remember)) {
                 $request->session()->regenerate();
-                return redirect()->intended(route($route));
+                return redirect()->route('index');
             }
         }
         return back()
@@ -59,7 +59,7 @@ class AuthController extends Controller
         Auth::guard('user')->login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('');
+        return redirect()->route('index');
     }
 
     public function logout(Request $request): RedirectResponse

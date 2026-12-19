@@ -104,15 +104,31 @@
     <div class="h-8 w-px bg-outline-variant hidden sm:block"></div>
     <div class="hidden sm:flex items-center gap-gutter-sm">
     <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-headline text-label-lg shrink-0">ن ق</div>
-    <div class="flex flex-col">
-    <span class="font-label text-label-lg text-on-surface leading-tight" data-design-text-token="label-lg">—</span>
-    <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">مدير إدارة الثقافة المؤسسية</span>
+    <a href="{{ route('profile.edit') }}"
+   class="inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low hover:border-secondary transition-colors cursor-pointer"
+   title="عرض وتعديل الملف الشخصي">
+    <div class="flex flex-col text-right">
+        <span class="font-label text-label-md text-on-surface leading-tight" data-design-text-token="label-lg">
+            {{ $authUser?->name ?? 'المستخدم' }}
+        </span>
+        <span class="font-label text-label-sm text-secondary leading-tight" data-design-text-token="label-sm">
+            {{ $roleLabel }}
+        </span>
     </div>
+    <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant text-headline-sm">
+        person
+    </span>
+</a>
     </div>
-    <a class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-outline-variant text-on-surface-variant hover:bg-error-container hover:text-on-error-container font-label text-label-md" href="../auth/Login.html">
-    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">logout</span>
-    <span class="hidden md:inline" data-design-text-token="label-md">تسجيل الخروج</span>
-    </a>
+    <form action="{{ route('logout') }}" method="POST" class="inline-flex">
+    @csrf
+    <button type="submit"
+            class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-outline-variant text-on-surface-variant hover:bg-error-container hover:text-on-error-container hover:border-error transition-colors duration-state-change font-label text-label-md cursor-pointer"
+            title="تسجيل الخروج">
+        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">logout</span>
+        <span class="hidden md:inline" data-design-text-token="label-md">تسجيل الخروج</span>
+    </button>
+</form>
     </div>
     </header>
     <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">

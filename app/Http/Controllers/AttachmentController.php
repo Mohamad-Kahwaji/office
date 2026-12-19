@@ -12,7 +12,7 @@ class AttachmentController extends Controller
      */
     public function index()
     {
-        //
+        return view('');
     }
 
     /**
@@ -20,7 +20,7 @@ class AttachmentController extends Controller
      */
     public function create()
     {
-        //
+        return view('');
     }
 
     /**
@@ -28,7 +28,13 @@ class AttachmentController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'name' => ['string', 'required', 'max:255'],
+            'details' => ['string', 'nullable'],
+            'drive_url' => ['required', 'url', 'max:500']
+        ]);
+        Attachment::create($validated);
+        return redirect()->route('attachments.index')->with('success', 'تم إضافة المرفق بنجاح.');
     }
 
     /**
@@ -44,7 +50,7 @@ class AttachmentController extends Controller
      */
     public function edit(Attachment $attachment)
     {
-        //
+        return view('');
     }
 
     /**
@@ -52,7 +58,13 @@ class AttachmentController extends Controller
      */
     public function update(Request $request, Attachment $attachment)
     {
-        //
+        $validated = $request->validate([
+            'name' => ['string', 'required', 'max:255'],
+            'details' => ['string', 'nullable'],
+            'drive_url' => ['required', 'url', 'max:500']
+        ]);
+        $request->update($validated);
+        return redirect()->route('');
     }
 
     /**
@@ -60,6 +72,7 @@ class AttachmentController extends Controller
      */
     public function destroy(Attachment $attachment)
     {
-        //
+        $attachment->delete();
+        return back()->with('success', 'تم حذف المرفق بنجاح.');
     }
 }

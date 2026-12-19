@@ -1,6 +1,13 @@
 <?php
 
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AttachmentController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\PersonalController;
+use App\Http\Controllers\SuperAdminController;
+use App\Http\Controllers\TalentController;
+use App\Http\Controllers\UserController;
+use App\Models\superAdmin;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -8,4 +15,30 @@ Route::get('/', function () {
 });
 
 
-Route::get('showLogin', [AuthController::class, 'showLogin']);
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+Route::post('/register', [AuthController::class, 'register'])->name('register.post');
+
+
+
+/////////////////index
+//Route::get('index', [UserController::class, 'index'])->name('index');
+//Route::get('index', [AdminController::class, 'index'])->name('index');
+
+
+route::get('talent.index', [TalentController::class, 'index'])->name('talent.index');
+route::get('talent.create', [TalentController::class, 'create'])->name('talent.create');
+Route::get('/talent/{talent}/edit', [TalentController::class, 'edit'])->name('talent.edit');
+Route::put('/talent/{talent}', [TalentController::class, 'update'])->name('talent.update');
+Route::get('/talent', [TalentController::class, 'index'])->name('talent.index');
+Route::patch('/talent/{talent}/status', [TalentController::class, 'updateStatus'])->name('talent.updateStatus');
+
+
+Route::get('/profile', [PersonalController::class, 'edit'])->name('profile.edit');
+Route::put('/profile', [PersonalController::class, 'update'])->name('profile.update');
+Route::delete('/attachments/{attachment}', [AttachmentController::class, 'destroy'])
+    ->name('attachments.destroy');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::middleware('auth:superAdmin,admin,user')->group(function () {
+    Route::get('index', [SuperAdminController::class, 'index'])->name('index');
+});

@@ -1,0 +1,714 @@
+/* =========================================
+   Design Tokens (Institutional Culture Hub)
+   ========================================= */
+
+:root {
+    --color-primary: #13294b;
+    --color-on-primary: #ffffff;
+    --color-primary-container: #1f3b68;
+    --color-on-primary-container: #d8e2f3;
+    --color-inverse-primary: #a9c4eb;
+    --color-secondary: #b08d57;
+    --color-on-secondary: #ffffff;
+    --color-secondary-soft: #f7f1e6;
+    --color-surface: #f5f7fa;
+    --color-on-surface: #1b2430;
+    --color-on-surface-variant: #5a6675;
+    --color-surface-container-lowest: #ffffff;
+    --color-surface-container-low: #eef2f6;
+    --color-outline: #8b95a5;
+    --color-outline-variant: #d6dde6;
+    --color-success-bg: #dcfce7;
+    --color-success-text: #15803d;
+    --color-success-border: #bbf7d0;
+    --color-error: #c62828;
+    --color-error-container: #fdecea;
+    --color-on-error-container: #8e1c1c;
+    --color-scrim: 15, 23, 42;
+    --gutter-xs: 0.375rem;
+    --gutter-sm: 0.75rem;
+    --gutter-md: 1.25rem;
+    --gutter-lg: 1.75rem;
+    --font-headline: 'Cairo', sans-serif;
+    --font-body: 'IBM Plex Sans Arabic', sans-serif;
+    --font-label: 'IBM Plex Sans Arabic', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+}
+
+
+/* =========================================
+   Base & Reset
+   ========================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    direction: rtl;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+    background: transparent;
+    border: none;
+}
+
+fieldset {
+    margin: 0;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"] {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    background-color: var(--color-surface-container-lowest);
+    color: var(--color-on-surface);
+    border: 1px solid var(--color-outline-variant);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+
+/* =========================================
+   Profile-Specific Components
+   ========================================= */
+
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.9rem;
+    border-radius: 9999px;
+    background-color: var(--color-secondary-soft);
+    color: var(--color-primary);
+    border: 1px solid var(--color-secondary);
+    font-family: var(--font-label);
+    font-size: 0.85rem;
+    font-weight: 600;
+    width: fit-content;
+}
+
+.alert-success {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.15rem;
+    border-radius: 0.5rem;
+    background-color: var(--color-success-bg);
+    color: var(--color-success-text);
+    border: 1px solid var(--color-success-border);
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-toggle {
+    position: absolute;
+    left: 0.6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem;
+    color: var(--color-on-surface-variant);
+    border-radius: 0.25rem;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.password-toggle:hover {
+    color: var(--color-primary);
+    background-color: var(--color-surface-container-low);
+}
+
+.password-toggle .material-symbols-outlined {
+    font-size: 1.2rem;
+}
+
+
+/* =========================================
+   Colors & Backgrounds
+   ========================================= */
+
+.bg-surface {
+    background-color: var(--color-surface);
+}
+
+.bg-surface-container-lowest {
+    background-color: var(--color-surface-container-lowest);
+}
+
+.bg-surface-container-low {
+    background-color: var(--color-surface-container-low);
+}
+
+.bg-primary {
+    background-color: var(--color-primary);
+}
+
+.bg-primary-container {
+    background-color: var(--color-primary-container);
+}
+
+.bg-primary-container\/50 {
+    background-color: rgba(31, 59, 104, 0.5);
+}
+
+.bg-secondary {
+    background-color: var(--color-secondary);
+}
+
+.bg-scrim\/50 {
+    background-color: rgba(var(--color-scrim), 0.5);
+}
+
+.text-on-surface {
+    color: var(--color-on-surface);
+}
+
+.text-on-surface-variant {
+    color: var(--color-on-surface-variant);
+}
+
+.text-primary {
+    color: var(--color-primary);
+}
+
+.text-on-primary {
+    color: var(--color-on-primary);
+}
+
+.text-on-primary-container {
+    color: var(--color-on-primary-container);
+}
+
+.text-inverse-primary {
+    color: var(--color-inverse-primary);
+}
+
+.text-secondary {
+    color: var(--color-secondary);
+}
+
+.text-on-secondary {
+    color: var(--color-on-secondary);
+}
+
+.text-error {
+    color: var(--color-error);
+}
+
+.placeholder\:text-outline::placeholder {
+    color: var(--color-outline);
+}
+
+
+/* =========================================
+   Typography
+   ========================================= */
+
+.font-body {
+    font-family: var(--font-body);
+}
+
+.font-headline {
+    font-family: var(--font-headline);
+    font-weight: 700;
+}
+
+.font-label {
+    font-family: var(--font-label);
+    font-weight: 500;
+}
+
+.font-mono {
+    font-family: var(--font-mono);
+}
+
+.text-headline-lg {
+    font-size: 1.75rem;
+    line-height: 2.25rem;
+}
+
+.text-headline-md {
+    font-size: 1.375rem;
+    line-height: 1.75rem;
+}
+
+.text-headline-sm {
+    font-size: 1.125rem;
+    line-height: 1.6rem;
+}
+
+.text-title-md {
+    font-size: 1rem;
+    line-height: 1.4rem;
+}
+
+.text-body-md {
+    font-size: 0.9375rem;
+    line-height: 1.5rem;
+}
+
+.text-body-sm {
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+}
+
+.text-label-lg {
+    font-size: 0.9375rem;
+    line-height: 1.35rem;
+}
+
+.text-label-md {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+}
+
+.text-label-sm {
+    font-size: 0.75rem;
+    line-height: 1.1rem;
+}
+
+.leading-tight {
+    line-height: 1.25;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-left {
+    text-align: left;
+}
+
+
+/* =========================================
+   Layout, Flex, Grid & Positioning
+   ========================================= */
+
+.flex {
+    display: flex;
+}
+
+.inline-flex {
+    display: inline-flex;
+}
+
+.flex-col {
+    flex-direction: column;
+}
+
+.flex-1 {
+    flex: 1 1 0%;
+}
+
+.shrink-0 {
+    flex-shrink: 0;
+}
+
+.min-w-0 {
+    min-width: 0;
+}
+
+.grid {
+    display: grid;
+}
+
+.grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.items-center {
+    align-items: center;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.justify-end {
+    justify-content: flex-end;
+}
+
+.fixed {
+    position: fixed;
+}
+
+.sticky {
+    position: sticky;
+}
+
+.relative {
+    position: relative;
+}
+
+.absolute {
+    position: absolute;
+}
+
+.inset-0 {
+    inset: 0;
+}
+
+.inset-y-0 {
+    top: 0;
+    bottom: 0;
+}
+
+.right-0 {
+    right: 0;
+}
+
+.top-0 {
+    top: 0;
+}
+
+.right-3 {
+    right: 0.75rem;
+}
+
+.top-1\/2 {
+    top: 50%;
+}
+
+.-translate-y-1\/2 {
+    transform: translateY(-50%);
+}
+
+.z-30 {
+    z-index: 30;
+}
+
+.z-40 {
+    z-index: 40;
+}
+
+.z-50 {
+    z-index: 50;
+}
+
+.hidden {
+    display: none;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* =========================================
+   Sizing & Spacing
+   ========================================= */
+
+.min-h-\[1024px\] {
+    min-height: 100vh;
+}
+
+.w-full {
+    width: 100%;
+}
+
+.w-64 {
+    width: 16rem;
+}
+
+.w-9 {
+    width: 2.25rem;
+}
+
+.max-w-md {
+    max-width: 28rem;
+}
+
+.max-w-\[1000px\] {
+    max-width: 1000px;
+}
+
+.h-16 {
+    height: 4rem;
+}
+
+.h-9 {
+    height: 2.25rem;
+}
+
+.mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.p-1 {
+    padding: 0.25rem;
+}
+
+.p-2 {
+    padding: 0.5rem;
+}
+
+.pr-10 {
+    padding-right: 2.5rem !important;
+}
+
+.pl-3 {
+    padding-left: 0.75rem !important;
+}
+
+.pl-10 {
+    padding-left: 2.5rem !important;
+}
+
+.py-2 {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+}
+
+.p-gutter-sm {
+    padding: var(--gutter-sm);
+}
+
+.p-gutter-md {
+    padding: var(--gutter-md);
+}
+
+.p-gutter-lg {
+    padding: var(--gutter-lg);
+}
+
+.px-gutter-sm {
+    padding-left: var(--gutter-sm);
+    padding-right: var(--gutter-sm);
+}
+
+.px-gutter-md {
+    padding-left: var(--gutter-md);
+    padding-right: var(--gutter-md);
+}
+
+.px-gutter-lg {
+    padding-left: var(--gutter-lg);
+    padding-right: var(--gutter-lg);
+}
+
+.py-gutter-xs {
+    padding-top: var(--gutter-xs);
+    padding-bottom: var(--gutter-xs);
+}
+
+.py-gutter-sm {
+    padding-top: var(--gutter-sm);
+    padding-bottom: var(--gutter-sm);
+}
+
+.pb-gutter-sm {
+    padding-bottom: var(--gutter-sm);
+}
+
+.gap-gutter-xs {
+    gap: var(--gutter-xs);
+}
+
+.gap-gutter-sm {
+    gap: var(--gutter-sm);
+}
+
+.gap-gutter-md {
+    gap: var(--gutter-md);
+}
+
+.gap-gutter-lg {
+    gap: var(--gutter-lg);
+}
+
+
+/* =========================================
+   Borders & Radius
+   ========================================= */
+
+.border {
+    border: 1px solid var(--color-outline-variant);
+}
+
+.border-b {
+    border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.border-t {
+    border-top: 1px solid var(--color-outline-variant);
+}
+
+.border-outline-variant {
+    border-color: var(--color-outline-variant);
+}
+
+.border-primary-container {
+    border-color: var(--color-primary-container);
+}
+
+.border-secondary {
+    border-color: var(--color-secondary);
+}
+
+.rounded {
+    border-radius: 0.375rem;
+}
+
+.rounded-lg {
+    border-radius: 0.625rem;
+}
+
+
+/* =========================================
+   Transitions, Hover & Focus States
+   ========================================= */
+
+.transition-colors {
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.transition-transform {
+    transition: transform 0.25s ease;
+}
+
+.duration-surface-enter {
+    transition-duration: 250ms;
+}
+
+.duration-state-change {
+    transition-duration: 180ms;
+}
+
+.translate-x-full {
+    transform: translateX(100%);
+}
+
+.hover\:bg-primary-container:hover {
+    background-color: var(--color-primary-container);
+}
+
+.hover\:text-on-primary:hover {
+    color: var(--color-on-primary);
+}
+
+.hover\:bg-surface-container-low:hover {
+    background-color: var(--color-surface-container-low);
+}
+
+.hover\:text-secondary:hover {
+    color: var(--color-secondary);
+}
+
+.hover\:bg-error-container:hover {
+    background-color: var(--color-error-container);
+}
+
+.hover\:text-on-error-container:hover {
+    color: var(--color-on-error-container);
+}
+
+.focus\:bg-surface-container-lowest:focus {
+    background-color: var(--color-surface-container-lowest);
+}
+
+.focus\:border-secondary:focus {
+    border-color: var(--color-secondary);
+}
+
+.focus\:ring-1:focus,
+.focus\:ring-secondary:focus {
+    box-shadow: 0 0 0 2px rgba(176, 141, 87, 0.28);
+}
+
+
+/* =========================================
+   Responsive Breakpoints
+   ========================================= */
+
+@media (min-width: 768px) {
+    .md\:inline {
+        display: inline;
+    }
+
+    .md\:flex-row {
+        flex-direction: row;
+    }
+
+    .md\:items-center {
+        align-items: center;
+    }
+
+    .md\:grid-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .lg\:static {
+        position: static;
+    }
+
+    .lg\:hidden {
+        display: none;
+    }
+
+    .lg\:flex-row {
+        flex-direction: row;
+    }
+
+    .lg\:translate-x-0 {
+        transform: translateX(0);
+    }
+
+    .lg\:p-gutter-lg {
+        padding: var(--gutter-lg);
+    }
+
+    .lg\:px-gutter-lg {
+        padding-left: var(--gutter-lg);
+        padding-right: var(--gutter-lg);
+    }
+}

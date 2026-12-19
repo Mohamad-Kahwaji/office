@@ -56,6 +56,11 @@
     <span data-design-text-token="label-lg">تسجيل الدخول</span>
     </button>
     </form>
+    <p class="text-center text-body-sm mt-gutter-md">
+    <a class="text-secondary hover:underline" href="{{ route('register') }}">
+        ليس لديك حساب؟ إنشاء حساب
+    </a>
+</p>
     <!-- Security & Backend Integration Notice -->
     <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-center gap-gutter-xs text-on-surface-variant">
     <span aria-hidden="true" class="material-symbols-outlined text-title-md text-secondary">verified_user</span>

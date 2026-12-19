@@ -878,8 +878,16 @@ select {
   margin-bottom: 8px;
 }
 
+.mt-gutter-md {
+  margin-top: 16px;
+}
+
 .block {
   display: block;
+}
+
+.inline-block {
+  display: inline-block;
 }
 
 .flex {
@@ -890,16 +898,16 @@ select {
   display: inline-flex;
 }
 
-.table {
-  display: table;
-}
-
 .grid {
   display: grid;
 }
 
 .hidden {
   display: none;
+}
+
+.h-12 {
+  height: 3rem;
 }
 
 .h-16 {
@@ -932,6 +940,10 @@ select {
 
 .min-h-screen {
   min-height: 100vh;
+}
+
+.w-12 {
+  width: 3rem;
 }
 
 .w-64 {
@@ -980,10 +992,6 @@ select {
 
 .shrink-0 {
   flex-shrink: 0;
-}
-
-.border-collapse {
-  border-collapse: collapse;
 }
 
 .-translate-y-1\/2 {
@@ -1056,27 +1064,18 @@ select {
   gap: 4px;
 }
 
-.divide-y > :not([hidden]) ~ :not([hidden]) {
-  --tw-divide-y-reverse: 0;
-  border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
-  border-bottom-width: calc(1px * var(--tw-divide-y-reverse));
-}
-
-.divide-outline-variant > :not([hidden]) ~ :not([hidden]) {
-  --tw-divide-opacity: 1;
-  border-color: rgb(var(--color-outline-variant) / var(--tw-divide-opacity, 1));
-}
-
 .overflow-hidden {
   overflow: hidden;
 }
 
-.overflow-x-auto {
-  overflow-x: auto;
-}
-
 .overflow-y-auto {
   overflow-y: auto;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .rounded {
@@ -1135,6 +1134,11 @@ select {
   background-color: rgb(var(--color-error) / var(--tw-bg-opacity, 1));
 }
 
+.bg-error-container {
+  --tw-bg-opacity: 1;
+  background-color: rgb(var(--color-error-container) / var(--tw-bg-opacity, 1));
+}
+
 .bg-outline-variant {
   --tw-bg-opacity: 1;
   background-color: rgb(var(--color-outline-variant) / var(--tw-bg-opacity, 1));
@@ -1167,9 +1171,24 @@ select {
   background-color: rgb(var(--color-secondary) / var(--tw-bg-opacity, 1));
 }
 
+.bg-secondary-container {
+  --tw-bg-opacity: 1;
+  background-color: rgb(var(--color-secondary-container) / var(--tw-bg-opacity, 1));
+}
+
+.bg-success-container {
+  --tw-bg-opacity: 1;
+  background-color: rgb(var(--color-success-container) / var(--tw-bg-opacity, 1));
+}
+
 .bg-surface {
   --tw-bg-opacity: 1;
   background-color: rgb(var(--color-surface) / var(--tw-bg-opacity, 1));
+}
+
+.bg-surface-container-high {
+  --tw-bg-opacity: 1;
+  background-color: rgb(var(--color-surface-container-high) / var(--tw-bg-opacity, 1));
 }
 
 .bg-surface-container-low {
@@ -1185,6 +1204,11 @@ select {
 .bg-tertiary-container {
   --tw-bg-opacity: 1;
   background-color: rgb(var(--color-tertiary-container) / var(--tw-bg-opacity, 1));
+}
+
+.bg-warning-container {
+  --tw-bg-opacity: 1;
+  background-color: rgb(var(--color-warning-container) / var(--tw-bg-opacity, 1));
 }
 
 .p-1 {
@@ -1292,10 +1316,6 @@ select {
 
 .text-center {
   text-align: center;
-}
-
-.text-right {
-  text-align: right;
 }
 
 .font-body {
@@ -1416,6 +1436,11 @@ select {
   color: rgb(var(--color-on-error) / var(--tw-text-opacity, 1));
 }
 
+.text-on-error-container {
+  --tw-text-opacity: 1;
+  color: rgb(var(--color-on-error-container) / var(--tw-text-opacity, 1));
+}
+
 .text-on-primary {
   --tw-text-opacity: 1;
   color: rgb(var(--color-on-primary) / var(--tw-text-opacity, 1));
@@ -1431,6 +1456,16 @@ select {
   color: rgb(var(--color-on-secondary) / var(--tw-text-opacity, 1));
 }
 
+.text-on-secondary-container {
+  --tw-text-opacity: 1;
+  color: rgb(var(--color-on-secondary-container) / var(--tw-text-opacity, 1));
+}
+
+.text-on-success-container {
+  --tw-text-opacity: 1;
+  color: rgb(var(--color-on-success-container) / var(--tw-text-opacity, 1));
+}
+
 .text-on-surface {
   --tw-text-opacity: 1;
   color: rgb(var(--color-on-surface) / var(--tw-text-opacity, 1));
@@ -1444,6 +1479,11 @@ select {
 .text-on-tertiary-container {
   --tw-text-opacity: 1;
   color: rgb(var(--color-on-tertiary-container) / var(--tw-text-opacity, 1));
+}
+
+.text-on-warning-container {
+  --tw-text-opacity: 1;
+  color: rgb(var(--color-on-warning-container) / var(--tw-text-opacity, 1));
 }
 
 .text-primary {
@@ -1540,6 +1580,10 @@ select {
 .hover\:text-on-primary:hover {
   --tw-text-opacity: 1;
   color: rgb(var(--color-on-primary) / var(--tw-text-opacity, 1));
+}
+
+.hover\:underline:hover {
+  text-decoration-line: underline;
 }
 
 .focus\:border-secondary:focus {
@@ -1640,5 +1684,11 @@ select {
   .lg\:px-gutter-lg {
     padding-left: 24px;
     padding-right: 24px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .xl\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

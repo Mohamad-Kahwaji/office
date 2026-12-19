@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\superAdmin;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 
@@ -14,8 +15,9 @@ class SuperAdminController extends Controller
      */
     public function index()
     {
-        //
+        return view('ExecutiveDashboard');
     }
+
 
     /**
      * Show the form for creating a new resource.
