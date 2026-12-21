@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AttachmentController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\PersonalController;
+use App\Http\Controllers\StatususerController;
 use App\Http\Controllers\SuperAdminController;
 use App\Http\Controllers\TalentController;
 use App\Http\Controllers\UserController;
@@ -45,10 +46,21 @@ Route::delete('/attachments/{attachment}', [AttachmentController::class, 'destro
 ////
 Route::patch('/users/{user}/block', [UserController::class, 'block'])->name('users.block');
 /////
+
+
+
+
+
 Route::get('/users', [User_managementController::class, 'index'])->name('users.index');
 Route::patch('/users/{user}/block', [User_managementController::class, 'block'])->name('users.block');
 Route::delete('/users/{user}', [User_managementController::class, 'destroy'])->name('users.destroy');
-/////
+
+Route::patch('/users/{user}/accept', [StatususerController::class, 'accept'])->name('users.status.accept');
+Route::patch('/users/{user}/rejected', [StatususerController::class, 'rejected'])->name('users.status.rejected');
+Route::patch('/users/{user}/pending', [StatususerController::class, 'pending'])->name('users.status.pending');
+
+
+
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::middleware('auth:superAdmin,admin,user')->group(function () {
     Route::get('index', [SuperAdminController::class, 'index'])->name('index');
@@ -61,3 +73,19 @@ Route::middleware(['auth:superAdmin'])->group(function () {
     Route::patch('/admins/{admin}/block', [Admin_managementController::class, 'block'])->name('admins.block');
     Route::delete('/admins/{admin}', [Admin_managementController::class, 'destroy'])->name('admins.destroy');
 });
+
+
+
+Route::get('/account/pending', function () {
+    $user = auth('user')->user();
+
+    if (! $user) {
+        return redirect()->route('login');
+    }
+
+    if ($user->status === 'accept') {
+        return redirect()->route('index');
+    }
+
+    return view('page_pending', compact('user'));
+})->name('account.pending');

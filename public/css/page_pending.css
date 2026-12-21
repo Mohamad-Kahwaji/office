@@ -1,0 +1,427 @@
+/* =========================================
+   Design Tokens (Institutional Culture Hub)
+   ========================================= */
+
+:root {
+    --color-primary: #13294b;
+    --color-primary-hover: #1f3b68;
+    --color-on-primary: #ffffff;
+    --color-secondary: #2e7d6b;
+    --color-on-secondary: #ffffff;
+    --color-surface: #f5f7fa;
+    --color-surface-card: #ffffff;
+    --color-surface-low: #eef2f6;
+    --color-on-surface: #1b2430;
+    --color-on-surface-variant: #5a6675;
+    --color-outline-variant: #d6dde6;
+    --color-success: #15803d;
+    --color-success-bg: #dcfce7;
+    --color-success-border: #bbf7d0;
+    --color-warning: #b45309;
+    --color-warning-solid: #d97706;
+    --color-warning-bg: #fef3c7;
+    --color-warning-border: #fde68a;
+    --color-error: #c62828;
+    --color-error-bg: #fee2e2;
+    --color-error-text: #991b1b;
+    --color-error-border: #fecaca;
+    --font-headline: 'Cairo', sans-serif;
+    --font-body: 'IBM Plex Sans Arabic', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+}
+
+
+/* =========================================
+   Base & Page Layout
+   ========================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body.pending-page {
+    direction: rtl;
+    font-family: var(--font-body);
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+}
+
+.pending-wrapper {
+    width: 100%;
+    max-width: 540px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.font-mono {
+    font-family: var(--font-mono);
+}
+
+.ltr-text {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+
+/* =========================================
+   Brand Header
+   ========================================= */
+
+.brand-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.brand-logo {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.5rem;
+    background-color: var(--color-secondary);
+    color: var(--color-on-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.brand-logo .material-symbols-outlined {
+    font-size: 1.5rem;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-title {
+    font-family: var(--font-headline);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    line-height: 1.25;
+}
+
+.brand-subtitle {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-on-surface-variant);
+}
+
+
+/* =========================================
+   Main Pending Card
+   ========================================= */
+
+.pending-card {
+    width: 100%;
+    background-color: var(--color-surface-card);
+    border: 1px solid var(--color-outline-variant);
+    border-top: 4px solid var(--color-warning-solid);
+    border-radius: 0.9rem;
+    padding: 2rem 1.75rem;
+    box-shadow: 0 14px 32px -12px rgba(19, 41, 75, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.35rem;
+    text-align: center;
+}
+
+.status-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.status-icon-ring {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 9999px;
+    background-color: var(--color-warning-bg);
+    color: var(--color-warning);
+    border: 1px solid var(--color-warning-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.status-icon-ring .material-symbols-outlined {
+    font-size: 2.25rem;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.9rem;
+    border-radius: 9999px;
+    background-color: var(--color-warning-bg);
+    color: var(--color-warning);
+    border: 1px solid var(--color-warning-border);
+    font-size: 0.825rem;
+    font-weight: 600;
+}
+
+.status-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--color-warning-solid);
+    animation: pulseDot 1.6s infinite ease-in-out;
+}
+
+@keyframes pulseDot {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.45;
+        transform: scale(0.85);
+    }
+}
+
+.pending-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.pending-title {
+    font-family: var(--font-headline);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.pending-desc {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-on-surface-variant);
+}
+
+
+/* =========================================
+   Activation Steps Track
+   ========================================= */
+
+.steps-track {
+    list-style: none;
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 0.25rem 0.5rem;
+}
+
+.step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+}
+
+.step-circle {
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-outline-variant);
+    background-color: var(--color-surface-low);
+    color: var(--color-on-surface-variant);
+}
+
+.step-circle .material-symbols-outlined {
+    font-size: 1.1rem;
+}
+
+.step-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-on-surface-variant);
+}
+
+.step-done .step-circle {
+    background-color: var(--color-success-bg);
+    border-color: var(--color-success-border);
+    color: var(--color-success);
+}
+
+.step-done .step-label {
+    color: var(--color-success);
+}
+
+.step-current .step-circle {
+    background-color: var(--color-warning-bg);
+    border-color: var(--color-warning-solid);
+    color: var(--color-warning);
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.16);
+}
+
+.step-current .step-label {
+    color: var(--color-warning);
+}
+
+.step-connector {
+    flex: 1;
+    height: 2px;
+    background-color: var(--color-outline-variant);
+    margin: 1.05rem 0.4rem 0;
+}
+
+.step-connector.connector-done {
+    background-color: var(--color-success);
+}
+
+
+/* =========================================
+   User Summary Box
+   ========================================= */
+
+.user-info-card {
+    width: 100%;
+    background-color: var(--color-surface-low);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: 0.65rem;
+    padding: 0.9rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.user-info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.875rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px dashed var(--color-outline-variant);
+}
+
+.user-info-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.info-label {
+    color: var(--color-on-surface-variant);
+    font-weight: 500;
+}
+
+.info-value {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+
+/* =========================================
+   Actions & Footer
+   ========================================= */
+
+.pending-actions {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding-top: 0.25rem;
+}
+
+.logout-form {
+    display: inline-flex;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.62rem 1.3rem;
+    border-radius: 0.45rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+}
+
+.btn .material-symbols-outlined {
+    font-size: 1.1rem;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.btn-logout {
+    background-color: var(--color-error-bg);
+    color: var(--color-error-text);
+    border-color: var(--color-error-border);
+}
+
+.btn-logout:hover {
+    background-color: var(--color-error);
+    color: #ffffff;
+    border-color: var(--color-error);
+}
+
+.pending-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    color: var(--color-on-surface-variant);
+}
+
+
+/* =========================================
+   Responsive
+   ========================================= */
+
+@media (max-width: 520px) {
+    .pending-card {
+        padding: 1.5rem 1.15rem;
+    }
+
+    .pending-actions {
+        flex-direction: column;
+    }
+
+    .pending-actions .btn,
+    .logout-form {
+        width: 100%;
+    }
+
+    .user-info-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.15rem;
+    }
+}

@@ -89,4 +89,11 @@ class SuperAdminController extends Controller
         $users = User::get()->all();
         return view('', compact('users'));
     }
+
+
+    public function new_users()
+    {
+        $users = User::latest()->get('status' == 'pending');
+        return redirect()->route('', compact('users'));
+    }
 }
