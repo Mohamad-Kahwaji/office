@@ -155,22 +155,55 @@ textarea {
     box-shadow: 0 0 0 2px rgba(176, 141, 87, 0.28);
 }
 
-.drive-link {
+.drive-actions {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    padding: 0.3rem 0.7rem;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+}
+
+.drive-link,
+.drive-download-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.32rem 0.72rem;
     border-radius: 9999px;
+    font-family: var(--font-label);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.drive-link .material-symbols-outlined,
+.drive-download-link .material-symbols-outlined {
+    font-size: 1rem;
+}
+
+.drive-link {
     background-color: var(--color-secondary-soft);
     color: var(--color-primary);
-    font-size: 0.825rem;
-    font-weight: 600;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    border-color: rgba(176, 141, 87, 0.35);
 }
 
 .drive-link:hover {
     background-color: var(--color-secondary);
     color: var(--color-on-secondary);
+    border-color: var(--color-secondary);
+}
+
+.drive-download-link {
+    background-color: var(--color-success-bg);
+    color: var(--color-success-text);
+    border-color: var(--color-success-border);
+}
+
+.drive-download-link:hover {
+    background-color: var(--color-success-text);
+    color: #ffffff;
+    border-color: var(--color-success-text);
 }
 
 .empty-cell {
@@ -293,6 +326,7 @@ textarea {
         opacity: 0;
         transform: translateY(-10px) scale(0.98);
     }
+
     to {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -859,9 +893,11 @@ textarea {
     .md\:inline {
         display: inline;
     }
+
     .md\:flex-row {
         flex-direction: row;
     }
+
     .md\:items-center {
         align-items: center;
     }
@@ -871,18 +907,23 @@ textarea {
     .lg\:static {
         position: static;
     }
+
     .lg\:hidden {
         display: none;
     }
+
     .lg\:flex-row {
         flex-direction: row;
     }
+
     .lg\:translate-x-0 {
         transform: translateX(0);
     }
+
     .lg\:p-gutter-lg {
         padding: var(--gutter-lg);
     }
+
     .lg\:px-gutter-lg {
         padding-left: var(--gutter-lg);
         padding-right: var(--gutter-lg);

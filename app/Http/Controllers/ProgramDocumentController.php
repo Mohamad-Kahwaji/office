@@ -7,59 +7,42 @@ use Illuminate\Http\Request;
 
 class ProgramDocumentController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+
     public function index()
     {
-        //
+        $programs = ProgramDocument::latest()->get();
+        return view('', compact('programs'));
     }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'title'     => ['required', 'string', 'max:255'],
+            'file_path' => ['required', 'url', 'max:500'],
+            'category'  => ['required', 'in:guidelines,training_programs,regulations_charters'],
+        ]);
+
+        ProgramDocument::create($validated);
+
+        return back()->with('success', 'تم إضافة ملف البرنامج بنجاح.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(ProgramDocument $programDocument)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(ProgramDocument $programDocument)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, ProgramDocument $programDocument)
     {
-        //
+        $validated = $request->validate([
+            'title'     => ['required', 'string', 'max:255'],
+            'file_path' => ['required', 'url', 'max:500'],
+            'category'  => ['required', 'in:guidelines,training_programs,regulations_charters'],
+        ]);
+
+        $programDocument->update($validated);
+
+        return back()->with('success', 'تم تحديث ملف البرنامج بنجاح.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(ProgramDocument $programDocument)
     {
-        //
+        $programDocument->delete();
+
+        return back()->with('success', 'تم حذف ملف البرنامج بنجاح.');
     }
 }

@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('title');                         // اسم الملف الظاهر بالجدول
             $table->string('file_path');                     // مسار الملف المخزّن في storage للتحميل
-            $table->string('file_type', 20);                 // نوع الملف (PDF, DOC, DOCX)
+            // $table->string('file_type', 20);                 // نوع الملف (PDF, DOC, DOCX)
             $table->enum('category', ['guidelines', 'training_programs', 'regulations_charters',]);
-            $table->string('uploaded_by');
+            // $table->string('uploaded_by');
             $table->timestamps();
         });
     }

@@ -75,4 +75,36 @@ class AttachmentController extends Controller
         $attachment->delete();
         return redirect()->route('attachments.index')->with('success', 'تم حذف الملف بنجاح.');
     }
+
+
+    public function getDownloadUrlAttribute(): string
+    {
+        $url = (string) $this->drive_url;
+
+        // 1. ملفات Google Docs / Sheets / Slides
+        if (preg_match('#docs\.google\.com/(document|spreadsheets|presentation)/d/([a-zA-Z0-9_-]+)#', $url, $matches)) {
+            $type   = $matches[1];
+            $id     = $matches[2];
+            $format = match ($type) {
+                'document'     => 'docx',
+                'spreadsheets' => 'xlsx',
+                'presentation' => 'pptx',
+            };
+
+            return "https://docs.google.com/{$type}/d/{$id}/export?format={$format}";
+        }
+
+        // 2. روابط ملفات Drive العادية (/file/d/{id})
+        if (preg_match('#drive\.google\.com/file/d/([a-zA-Z0-9_-]+)#', $url, $matches)) {
+            return "https://drive.google.com/uc?export=download&id={$matches[1]}";
+        }
+
+        // 3. روابط ملفات Drive بصيغة (?id={id})
+        if (preg_match('#drive\.google\.com/(?:open|uc)\?.*id=([a-zA-Z0-9_-]+)#', $url, $matches)) {
+            return "https://drive.google.com/uc?export=download&id={$matches[1]}";
+        }
+
+        // 4. مجلد أو رابط خارجي: يرجّعه كما هو
+        return $url;
+    }
 }

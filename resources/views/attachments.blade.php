@@ -6,20 +6,19 @@
     <title>الاستوديو الإعلامي والمرفقات — منصة الثقافة المؤسسية</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
-    <link href="{{ asset('css/MediaStudio.css') }}" rel="stylesheet"/>
+    <link href="{{ asset('css/attachments.css') }}" rel="stylesheet"/>
 </head>
 <body class="bg-surface text-on-surface font-body min-h-screen">
 
 @php
-    $authUser = auth('super_admin')->user()
+    $authUser = auth('superAdmin')->user()
         ?? auth('admin')->user()
-        ?? auth('user')->user()
-        ?? auth('web')->user();
+        ?? auth('user')->user();
 
     $roleLabel = match (true) {
-        auth('super_admin')->check() => 'مدير النظام',
-        auth('admin')->check()       => 'مشرف',
-        default                      => 'مستخدم',
+        auth('superAdmin')->check() => 'مدير النظام',
+        auth('admin')->check()      => 'مشرف',
+        default                     => 'مستخدم',
     };
 
     $openAddCard = $errors->createAttachment->any();
@@ -118,7 +117,7 @@
                         <a class="hover:text-secondary" href="{{ route('index') }}">لوحة التحكم</a> / <span>الاستوديو الإعلامي</span>
                     </nav>
                     <h1 class="font-headline text-headline-lg text-primary">الاستوديو الإعلامي والمرفقات</h1>
-                    <p class="font-body text-body-md text-on-surface-variant">إدارة الملفات الإعلامية والوثائق المرتبطة بروابط Google Drive وتعديلها مباشرة.</p>
+                    <p class="font-body text-body-md text-on-surface-variant">إدارة الملفات الإعلامية والوثائق المرتبطة بروابط Google Drive ومعاينتها أو تحميلها مباشرة.</p>
                 </div>
 
                 <button type="button"
@@ -162,10 +161,10 @@
                     <table class="media-table">
                         <thead>
                             <tr>
-                                <th style="width: 24%;">اسم الملف</th>
-                                <th style="width: 32%;">التفاصيل</th>
-                                <th style="width: 22%;">رابط Google Drive</th>
-                                <th style="width: 22%;">الإجراءات</th>
+                                <th style="width: 22%;">اسم الملف</th>
+                                <th style="width: 28%;">التفاصيل</th>
+                                <th style="width: 26%;">ملف Google Drive</th>
+                                <th style="width: 24%;">الإجراءات</th>
                             </tr>
                         </thead>
                         <tbody id="media-table-body">
@@ -203,17 +202,28 @@
                                         />
                                     </td>
 
-                                    <!-- عمود رابط درايف -->
+                                    <!-- عمود رابط درايف (معاينة + تحميل مباشر) -->
                                     <td>
-                                        <div class="view-mode">
+                                        <div class="view-mode drive-actions">
                                             <a href="{{ $attachment->drive_url }}"
                                                target="_blank"
                                                rel="noopener noreferrer"
-                                               class="drive-link">
-                                                <span aria-hidden="true" class="material-symbols-outlined text-label-lg">open_in_new</span>
-                                                <span>فتح الرابط</span>
+                                               class="drive-link"
+                                               title="معاينة الملف على Google Drive">
+                                                <span aria-hidden="true" class="material-symbols-outlined">visibility</span>
+                                                <span>معاينة</span>
+                                            </a>
+
+                                            <a href="{{ $attachment->download_url }}"
+                                               target="_blank"
+                                               rel="noopener noreferrer"
+                                               class="drive-download-link"
+                                               title="تحميل الملف مباشرة">
+                                                <span aria-hidden="true" class="material-symbols-outlined">download</span>
+                                                <span>تحميل</span>
                                             </a>
                                         </div>
+
                                         <input
                                             type="url"
                                             dir="ltr"
@@ -295,7 +305,7 @@
     </div>
 </div>
 
-<!-- كارد الإضافة الصغير (يظهر عند الضغط على إضافة ويختفي عند الإلغاء) -->
+<!-- كارد الإضافة الصغير -->
 <div id="add-media-overlay"
      class="modal-overlay {{ $openAddCard ? '' : 'hidden' }}"
      onclick="handleOverlayClick(event)">
@@ -352,6 +362,7 @@
                     class="rounded border-outline-variant text-body-md text-left focus:border-secondary focus:ring-secondary"
                     required
                 />
+                <small class="text-body-sm text-on-surface-variant">تأكد من ضبط صلاحية الملف على «أي شخص لديه الرابط» ليعمل التحميل المباشر.</small>
                 @error('drive_url', 'createAttachment')
                     <small class="text-body-sm text-error">{{ $message }}</small>
                 @enderror
@@ -377,7 +388,6 @@
         backdrop.classList.toggle('hidden');
     }
 
-    // إظهار وإخفاء كارد الإضافة
     function openAddCard() {
         const overlay = document.getElementById('add-media-overlay');
         overlay.classList.remove('hidden');
@@ -396,9 +406,7 @@
         }
     }
 
-    // تفعيل التعديل داخل نفس السطر
     function enableRowEdit(id) {
-        // إغلاق أي سطر ثاني كان مفتوح للتعديل
         document.querySelectorAll('.media-row.is-editing').forEach((otherRow) => {
             cancelRowEdit(otherRow.dataset.id);
         });
@@ -414,7 +422,6 @@
         if (firstInput) firstInput.focus();
     }
 
-    // إلغاء التعديل وإرجاع القيم الأصلية
     function cancelRowEdit(id) {
         const row = document.querySelector(`.media-row[data-id="${id}"]`);
         if (!row) return;
@@ -428,7 +435,6 @@
         row.querySelectorAll('.view-mode').forEach((el) => el.classList.remove('hidden'));
     }
 
-    // البحث الفوري بالجدول
     function filterMediaRows() {
         const query = (document.getElementById('media-search')?.value || '').trim().toLowerCase();
         const rows = Array.from(document.querySelectorAll('.media-row'));
@@ -451,7 +457,6 @@
         }
     }
 
-    // إغلاق كارد الإضافة عند الضغط على Esc
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             closeAddCard();

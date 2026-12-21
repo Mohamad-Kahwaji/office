@@ -4,6 +4,8 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AttachmentController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\PersonalController;
+use App\Http\Controllers\ProgramDocumentController;
+use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\StatususerController;
 use App\Http\Controllers\SuperAdminController;
 use App\Http\Controllers\TalentController;
@@ -89,3 +91,16 @@ Route::get('/account/pending', function () {
 
     return view('page_pending', compact('user'));
 })->name('account.pending');
+
+
+// بنك المشاريع
+Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
+Route::post('/projects', [ProjectController::class, 'store'])->name('projects.store');
+Route::put('/projects/{project}', [ProjectController::class, 'update'])->name('projects.update');
+Route::patch('/projects/{project}/archive', [ProjectController::class, 'toggleArchive'])->name('projects.toggleArchive');
+Route::delete('/projects/{project}', [ProjectController::class, 'destroy'])->name('projects.destroy');
+
+// بنك البرامج (مستودع ملفات Google Drive)
+Route::post('/program-documents', [ProgramDocumentController::class, 'store'])->name('program_documents.store');
+Route::put('/program-documents/{programDocument}', [ProgramDocumentController::class, 'update'])->name('program_documents.update');
+Route::delete('/program-documents/{programDocument}', [ProgramDocumentController::class, 'destroy'])->name('program_documents.destroy');

@@ -8,65 +8,24 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
     <link href="{{ asset('css/TalentBank.css') }}" rel="stylesheet"/>
-
-    <style>
-        .status-dropdown { position: relative; }
-        .status-trigger {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.25rem;
-            padding: 0.25rem 0.65rem;
-            border-radius: 9999px;
-            font-size: 0.8125rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: opacity 0.15s ease, transform 0.15s ease;
-        }
-        .status-trigger:hover { opacity: 0.9; }
-        .status-badge-new          { background-color: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
-        .status-badge-under_review { background-color: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
-        .status-badge-accept       { background-color: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
-        .status-badge-reject       { background-color: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
-
-        .status-dot { width: 0.55rem; height: 0.55rem; border-radius: 9999px; display: inline-block; }
-        .status-dot-new          { background-color: #0284c7; }
-        .status-dot-under_review { background-color: #d97706; }
-        .status-dot-accept       { background-color: #16a34a; }
-        .status-dot-reject       { background-color: #dc2626; }
-
-        .status-menu {
-            position: absolute;
-            left: 0;
-            top: calc(100% + 6px);
-            min-width: 155px;
-            background-color: #ffffff;
-            border: 1px solid #d6dde6;
-            border-radius: 0.5rem;
-            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15);
-            padding: 0.3rem 0;
-            z-index: 40;
-        }
-        .status-menu.hidden { display: none; }
-        .status-option {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0.45rem 0.75rem;
-            font-size: 0.85rem;
-            color: #1b2430;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            text-align: right;
-            transition: background-color 0.15s ease;
-        }
-        .status-option:hover { background-color: #f1f5f9; }
-    </style>
 </head>
 <body class="bg-surface text-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
 @php
+    $authUser ??= auth('superAdmin')->user()
+        ?? auth('admin')->user()
+        ?? auth('user')->user();
+
+    $roleLabel ??= match (true) {
+        auth('superAdmin')->check() => 'مدير النظام',
+        auth('admin')->check()      => 'مشرف',
+        default                     => 'مستخدم',
+    };
+
+    $userInitials = $authUser?->name
+        ? collect(explode(' ', trim($authUser->name)))->filter()->take(2)->map(fn ($w) => mb_substr($w, 0, 1))->implode(' ')
+        : 'م';
+
     $statusMap = [
         'new'          => ['label' => 'جديد',        'badge' => 'status-badge-new',          'dot' => 'status-dot-new'],
         'under_review' => ['label' => 'قيد الدراسة', 'badge' => 'status-badge-under_review', 'dot' => 'status-dot-under_review'],
@@ -120,7 +79,7 @@
                     <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">assessment</span>
                     <span data-design-text-token="label-lg">تقارير العمل</span>
                 </a>
-                <a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors duration-state-change font-label text-label-lg" href="../executive-dashboard/ExecutiveDashboard.html#media-studio">
+                <a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors duration-state-change font-label text-label-lg" href="{{ route('attachments.index') }}">
                     <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">perm_media</span>
                     <span data-design-text-token="label-lg">الاستوديو الإعلامي</span>
                 </a>
@@ -129,7 +88,7 @@
                     <span data-design-text-token="label-lg">إدارة المهام</span>
                 </a>
                 <div class="my-gutter-xs border-t border-primary-container"></div>
-                <a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors duration-state-change font-label text-label-lg" href="../executive-dashboard/ExecutiveDashboard.html#user-management">
+                <a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors duration-state-change font-label text-label-lg" href="{{ route('users.index') }}">
                     <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">manage_accounts</span>
                     <span data-design-text-token="label-lg">إدارة المستخدمين</span>
                 </a>
@@ -175,39 +134,39 @@
                 </button>
                 <div class="h-8 w-px bg-outline-variant hidden sm:block"></div>
                 <div class="hidden sm:flex items-center gap-gutter-sm">
-                    <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-headline text-label-lg shrink-0">ن ق</div>
+                    <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-headline text-label-lg shrink-0">{{ $userInitials }}</div>
                     <a href="{{ route('profile.edit') }}"
-   class="inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low hover:border-secondary transition-colors cursor-pointer"
-   title="عرض وتعديل الملف الشخصي">
-    <div class="flex flex-col text-right">
-        <span class="font-label text-label-md text-on-surface leading-tight" data-design-text-token="label-lg">
-            {{ $authUser?->name ?? 'المستخدم' }}
-        </span>
-        <span class="font-label text-label-sm text-secondary leading-tight" data-design-text-token="label-sm">
-            {{ $roleLabel }}
-        </span>
-    </div>
-    <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant text-headline-sm">
-        person
-    </span>
-</a>
+                       class="inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low hover:border-secondary transition-colors cursor-pointer"
+                       title="عرض وتعديل الملف الشخصي">
+                        <div class="flex flex-col text-right">
+                            <span class="font-label text-label-md text-on-surface leading-tight" data-design-text-token="label-lg">
+                                {{ $authUser?->name ?? 'المستخدم' }}
+                            </span>
+                            <span class="font-label text-label-sm text-secondary leading-tight" data-design-text-token="label-sm">
+                                {{ $roleLabel }}
+                            </span>
+                        </div>
+                        <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant text-headline-sm">
+                            person
+                        </span>
+                    </a>
                 </div>
                 <form action="{{ route('logout') }}" method="POST" class="inline-flex">
-    @csrf
-    <button type="submit"
-            class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-outline-variant text-on-surface-variant hover:bg-error-container hover:text-on-error-container hover:border-error transition-colors duration-state-change font-label text-label-md cursor-pointer"
-            title="تسجيل الخروج">
-        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">logout</span>
-        <span class="hidden md:inline" data-design-text-token="label-md">تسجيل الخروج</span>
-    </button>
-</form>
+                    @csrf
+                    <button type="submit"
+                            class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-outline-variant text-on-surface-variant hover:bg-error-container hover:text-on-error-container hover:border-error transition-colors duration-state-change font-label text-label-md cursor-pointer"
+                            title="تسجيل الخروج">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">logout</span>
+                        <span class="hidden md:inline" data-design-text-token="label-md">تسجيل الخروج</span>
+                    </button>
+                </form>
             </div>
         </header>
 
         <!-- Main Content -->
         <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
             @if (session('success'))
-                <div class="px-gutter-md py-gutter-sm rounded-lg border" style="background-color:#dcfce7; color:#15803d; border-color:#bbf7d0;">
+                <div class="alert-success-banner" role="alert">
                     {{ session('success') }}
                 </div>
             @endif
@@ -284,7 +243,7 @@
                         </select>
                         <select aria-label="تصفية حسب المديرية" class="px-gutter-md py-2 bg-surface-container-lowest border border-outline-variant rounded text-body-sm text-on-surface focus:border-secondary" id="directorate-filter" onchange="filterTalents()">
                             <option value="">كل المديريات والجهات</option>
-                            @foreach ($directorateNames as $dirName)
+                            @foreach ($directorateNames as$dirName)
                                 <option value="{{ $dirName }}">{{ $dirName }}</option>
                             @endforeach
                         </select>
@@ -293,9 +252,9 @@
 
                 <div class="p-gutter-md">
                     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-md" id="talent-grid">
-                        @foreach ($talents as $talent)
+                        @foreach ($talents as$talent)
                             @php
-                                $currentStatus = $statusMap[$talent->status] ?? $statusMap['new'];
+                                $currentStatus = $statusMap[$talent->status] ?? $statusMap['new'];$driveUrl      = $talent->cv_url ?? $talent->drive_url ?? null;
                             @endphp
 
                             <article data-status="{{ $talent->status }}" data-dir="{{ $talent->directorate?->name ?? '' }}" class="talent-card bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
@@ -318,20 +277,20 @@
                                                 onclick="toggleStatusMenu(this)"
                                                 class="status-trigger {{ $currentStatus['badge'] }}">
                                             <span class="status-label">{{ $currentStatus['label'] }}</span>
-                                            <span aria-hidden="true" class="material-symbols-outlined" style="font-size:18px; line-height:1;">expand_more</span>
+                                            <span aria-hidden="true" class="material-symbols-outlined status-chevron">expand_more</span>
                                         </button>
 
                                         <div class="status-menu hidden">
-                                            @foreach ($statusMap as $key => $info)
+                                            @foreach ($statusMap as $key =>$info)
                                                 <button type="button"
                                                         onclick="changeTalentStatus(this, '{{ $key }}')"
                                                         data-value="{{ $key }}"
                                                         class="status-option">
-                                                    <span style="display:inline-flex; align-items:center; gap:0.5rem;">
+                                                    <span class="status-option-label">
                                                         <span class="status-dot {{ $info['dot'] }}"></span>
                                                         <span>{{ $info['label'] }}</span>
                                                     </span>
-                                                    <span class="status-check material-symbols-outlined text-primary {{ $talent->status === $key ? '' : 'hidden' }}" style="font-size:16px;">check</span>
+                                                    <span class="status-check material-symbols-outlined text-primary {{ $talent->status ===$key ? '' : 'hidden' }}">check</span>
                                                 </button>
                                             @endforeach
                                         </div>
@@ -360,6 +319,34 @@
                                         </dd>
                                     </div>
                                 </dl>
+
+                                <!-- شريط المعاينة والتحميل المباشر من Google Drive -->
+                                @if ($driveUrl)
+                                    <div class="talent-drive-bar">
+                                        <span class="talent-drive-label">
+                                            <span aria-hidden="true" class="material-symbols-outlined">description</span>
+                                            <span>السيرة الذاتية</span>
+                                        </span>
+                                        <div class="drive-actions">
+                                            <a href="{{ $driveUrl }}"
+                                               target="_blank"
+                                               rel="noopener noreferrer"
+                                               class="drive-link"
+                                               title="معاينة الملف على Google Drive">
+                                                <span aria-hidden="true" class="material-symbols-outlined">visibility</span>
+                                                <span>معاينة</span>
+                                            </a>
+                                            <a href="{{ $talent->download_url }}"
+                                               target="_blank"
+                                               rel="noopener noreferrer"
+                                               class="drive-download-link"
+                                               title="تحميل الملف مباشرة">
+                                                <span aria-hidden="true" class="material-symbols-outlined">download</span>
+                                                <span>تحميل</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                @endif
 
                                 <footer class="flex items-center justify-between pt-gutter-md border-t border-outline-variant">
                                     <time class="text-label-md text-on-surface-variant">{{ $talent->created_at?->format('Y-m-d') }}</time>

@@ -24,7 +24,6 @@ return new class extends Migration
             $table->enum('category', ['proposed', 'future', 'postponed', 'completed']);
             $table->date('start_date')->nullable();
             $table->date('end_date')->nullable();
-            $table->unsignedTinyInteger('progress')->default(0);
             $table->boolean('is_archived')->default(false);
             $table->timestamps();
         });
