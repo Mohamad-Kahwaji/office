@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\superAdmin;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -81,5 +82,11 @@ class SuperAdminController extends Controller
     public function destroy(superAdmin $superAdmin)
     {
         //
+    }
+
+    public function user_management()
+    {
+        $users = User::get()->all();
+        return view('', compact('users'));
     }
 }

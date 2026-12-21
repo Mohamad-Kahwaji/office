@@ -33,6 +33,17 @@ class AuthController extends Controller
                 return redirect()->route('index');
             }
         }
+        if (Auth::guard('user')->attempt($login)) {
+            if (Auth::guard('user')->user()->is_blocked) {
+                Auth::guard('user')->logout();
+
+                return back()->withErrors([
+                    'email' => 'تم حظر حسابك من الدخول إلى المنصة، يرجى التواصل مع الإدارة.',
+                ]);
+            }
+            $request->session()->regenerate();
+            return redirect()->route('index');
+        }
         return back()
             ->withErrors(['email' => 'البريد الإلكتروني أو كلمة المرور غير صحيحة.'])
             ->onlyInput('email');

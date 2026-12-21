@@ -12,16 +12,16 @@ class AttachmentController extends Controller
      */
     public function index()
     {
-        return view('');
+        $attachments = Attachment::latest()->get();
+
+        return view('attachments', compact('attachments'));
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
-    {
-        return view('');
-    }
+    public function create() {}
+
 
     /**
      * Store a newly created resource in storage.
@@ -64,7 +64,7 @@ class AttachmentController extends Controller
             'drive_url' => ['required', 'url', 'max:500']
         ]);
         $request->update($validated);
-        return redirect()->route('');
+        return redirect()->route('attachments.index')->with('success', 'تم حفظ التعديلات بنجاح.');
     }
 
     /**
@@ -73,6 +73,6 @@ class AttachmentController extends Controller
     public function destroy(Attachment $attachment)
     {
         $attachment->delete();
-        return back()->with('success', 'تم حذف المرفق بنجاح.');
+        return redirect()->route('attachments.index')->with('success', 'تم حذف الملف بنجاح.');
     }
 }

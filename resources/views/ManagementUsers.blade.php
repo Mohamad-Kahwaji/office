@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>إدارة المستخدمين — منصة الثقافة المؤسسية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+    <link href="{{ asset('css/ManagementUser.css') }}" rel="stylesheet"/>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen">
+
+@php
+    $authUser = auth('super_admin')->user()
+        ?? auth('admin')->user()
+        ?? auth('user')->user()
+        ?? auth('web')->user();
+
+    $roleLabel = match (true) {
+        auth('super_admin')->check() => 'مدير النظام',
+        auth('admin')->check()       => 'مشرف',
+        default                      => 'مستخدم',
+    };
+
+    $totalUsers   = $users->count();
+    $blockedUsers = $users->where('is_blocked', true)->count();
+    $activeUsers  = $totalUsers - $blockedUsers;
+
+    // تحديد تنسيق وأيقونة رسالة الجلسة تلقائياً حسب محتواها
+    $successMsg = session('success');
+    $alertVariant = 'alert-success';
+    $alertIcon = 'check_circle';
+
+    if ($successMsg) {
+        if (str_contains($successMsg, 'فك الحظر')) {
+            $alertVariant = 'alert-success';
+            $alertIcon = 'lock_open';
+        } elseif (str_contains($successMsg, 'حظر')) {
+            $alertVariant = 'alert-warning';
+            $alertIcon = 'block';
+        } elseif (str_contains($successMsg, 'حذف')) {
+            $alertVariant = 'alert-danger-soft';
+            $alertIcon = 'delete_sweep';
+        }
+    }
+@endphp
+
+<div class="min-h-screen flex flex-col lg:flex-row">
+    <div class="fixed inset-0 bg-scrim/50 z-40 hidden lg:hidden" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+
+    <!-- القائمة الجانبية -->
+    <aside class="fixed lg:static inset-y-0 right-0 z-50 w-64 shrink-0 bg-primary text-on-primary min-h-screen flex flex-col justify-between transition-transform duration-surface-enter translate-x-full lg:translate-x-0" id="app-sidebar">
+        <div class="flex flex-col">
+            <div class="h-16 px-gutter-md border-b border-primary-container flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                    <div class="w-9 h-9 rounded bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-md">account_balance</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-headline text-title-md text-on-primary leading-tight">منصة الثقافة المؤسسية</span>
+                        <span class="font-mono text-label-sm text-inverse-primary">Institutional Culture Hub</span>
+                    </div>
+                </div>
+                <button aria-label="إغلاق القائمة" class="lg:hidden text-on-primary p-1 rounded hover:bg-primary-container" onclick="toggleSidebar()" type="button">
+                    <span aria-hidden="true" class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="px-gutter-md py-gutter-sm border-b border-primary-container bg-primary-container/50">
+                <div class="flex items-center justify-between text-on-primary-container">
+                    <span class="font-label text-label-sm">النطاق: إدارة الثقافة المؤسسية</span>
+                    <span aria-hidden="true" class="material-symbols-outlined text-label-lg">corporate_fare</span>
+                </div>
+            </div>
+            <nav aria-label="القائمة الرئيسية" class="p-gutter-sm flex flex-col gap-gutter-xs">
+                <a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors font-label text-label-lg" href="{{ route('index') }}">
+                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">dashboard</span>
+                    <span>لوحة التحكم الرئيسية</span>
+                </a>
+                <a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors font-label text-label-lg" href="{{ route('talent.index') }}">
+                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">groups</span>
+                    <span>بنك الكفاءات</span>
+                </a>
+                <a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors font-label text-label-lg" href="{{ route('attachments.index') }}">
+                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">perm_media</span>
+                    <span>الاستوديو الإعلامي</span>
+                </a>
+                <div class="my-gutter-xs border-t border-primary-container"></div>
+                <a aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg" href="{{ route('users.index') }}">
+                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">manage_accounts</span>
+                    <span>إدارة المستخدمين</span>
+                </a>
+            </nav>
+        </div>
+        <div class="p-gutter-md border-t border-primary-container">
+            <div class="flex items-center justify-between text-on-primary-container">
+                <span class="font-mono text-label-sm">v2.4 • Enterprise</span>
+                <span class="font-label text-label-sm">قاعدة سرية محمية</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- العمود الرئيسي -->
+    <div class="flex-1 flex flex-col min-w-0">
+        <!-- الشريط العلوي -->
+        <header class="sticky top-0 z-30 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md flex-1">
+                <button aria-label="فتح القائمة الجانبية" class="lg:hidden p-2 rounded border border-outline-variant text-on-surface hover:bg-surface-container-low" onclick="toggleSidebar()" type="button">
+                    <span aria-hidden="true" class="material-symbols-outlined">menu</span>
+                </button>
+                <div class="relative w-full max-w-md">
+                    <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 text-headline-sm">search</span>
+                    <input id="global-user-search" oninput="filterUsers()" class="w-full pr-10 pl-3 py-2 bg-surface-container-low border border-outline-variant rounded text-body-md text-on-surface placeholder:text-outline focus:bg-surface-container-lowest focus:border-secondary focus:ring-secondary" placeholder="ابحث بالاسم أو البريد الإلكتروني..." type="search"/>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-md">
+                <a href="{{ route('profile.edit') }}"
+                   class="inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low hover:border-secondary transition-colors cursor-pointer"
+                   title="الملف الشخصي">
+                    <div class="flex flex-col text-right">
+                        <span class="font-label text-label-md text-on-surface leading-tight">{{ $authUser?->name ?? 'المستخدم' }}</span>
+                        <span class="font-label text-label-sm text-secondary leading-tight">{{ $roleLabel }}</span>
+                    </div>
+                    <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant text-headline-sm">person</span>
+                </a>
+
+                <form action="{{ route('logout') }}" method="POST" class="inline-flex">
+                    @csrf
+                    <button type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-outline-variant text-on-surface-variant hover:bg-error-container hover:text-on-error-container hover:border-error transition-colors font-label text-label-md cursor-pointer" title="تسجيل الخروج">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">logout</span>
+                        <span class="hidden md:inline">تسجيل الخروج</span>
+                    </button>
+                </form>
+            </div>
+        </header>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+            <!-- العنوان -->
+            <section class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+                <div>
+                    <nav aria-label="مسار الصفحة" class="font-label text-label-md text-on-surface-variant">
+                        <a class="hover:text-secondary" href="{{ route('index') }}">لوحة التحكم</a> / <span>إدارة المستخدمين</span>
+                    </nav>
+                    <h1 class="font-headline text-headline-lg text-primary">إدارة المستخدمين</h1>
+                    <p class="font-body text-body-md text-on-surface-variant">متابعة حسابات المنصة والتحكم بصلاحية الدخول عبر الحظر أو فك الحظر أو الحذف.</p>
+                </div>
+                <span class="admin-shield-badge">
+                    <span aria-hidden="true" class="material-symbols-outlined text-label-lg">verified_user</span>
+                    <span>لوحة تحكم الإدارة</span>
+                </span>
+            </section>
+
+            <!-- رسائل التنبيه الاحترافية (حظر / فك حظر / حذف / خطأ) -->
+            @if ($successMsg)
+                <div class="flash-alert {{ $alertVariant }}" role="alert">
+                    <div class="flash-alert-content">
+                        <span aria-hidden="true" class="material-symbols-outlined flash-icon">{{ $alertIcon }}</span>
+                        <span>{{ $successMsg }}</span>
+                    </div>
+                    <button type="button" class="flash-close" onclick="this.parentElement.remove()" aria-label="إغلاق التنبيه">
+                        <span aria-hidden="true" class="material-symbols-outlined">close</span>
+                    </button>
+                </div>
+            @endif
+
+            @if (session('error'))
+                <div class="flash-alert alert-error" role="alert">
+                    <div class="flash-alert-content">
+                        <span aria-hidden="true" class="material-symbols-outlined flash-icon">error</span>
+                        <span>{{ session('error') }}</span>
+                    </div>
+                    <button type="button" class="flash-close" onclick="this.parentElement.remove()" aria-label="إغلاق التنبيه">
+                        <span aria-hidden="true" class="material-symbols-outlined">close</span>
+                    </button>
+                </div>
+            @endif
+
+            <!-- بطاقات الإحصائيات -->
+            <section class="kpi-grid">
+                <article class="kpi-card">
+                    <div class="kpi-icon kpi-icon-primary">
+                        <span aria-hidden="true" class="material-symbols-outlined">group</span>
+                    </div>
+                    <div class="kpi-meta">
+                        <span class="kpi-label">إجمالي المستخدمين</span>
+                        <span class="kpi-value text-primary">{{ $totalUsers }}</span>
+                    </div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-icon kpi-icon-success">
+                        <span aria-hidden="true" class="material-symbols-outlined">how_to_reg</span>
+                    </div>
+                    <div class="kpi-meta">
+                        <span class="kpi-label">الحسابات النشطة</span>
+                        <span class="kpi-value text-success">{{ $activeUsers }}</span>
+                    </div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-icon kpi-icon-danger">
+                        <span aria-hidden="true" class="material-symbols-outlined">person_off</span>
+                    </div>
+                    <div class="kpi-meta">
+                        <span class="kpi-label">الحسابات المحظورة</span>
+                        <span class="kpi-value text-error">{{ $blockedUsers }}</span>
+                    </div>
+                </article>
+            </section>
+
+            <!-- شريط الفلترة وجدول المستخدمين -->
+            <section class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+                <div class="table-toolbar">
+                    <div class="filter-tabs" role="tablist" aria-label="تصفية حسب حالة الحساب">
+                        <button type="button" class="filter-tab active" data-filter="all" onclick="setStatusFilter('all', this)">
+                            الكل <span class="tab-count">{{ $totalUsers }}</span>
+                        </button>
+                        <button type="button" class="filter-tab" data-filter="active" onclick="setStatusFilter('active', this)">
+                            النشطون <span class="tab-count">{{ $activeUsers }}</span>
+                        </button>
+                        <button type="button" class="filter-tab" data-filter="blocked" onclick="setStatusFilter('blocked', this)">
+                            المحظورون <span class="tab-count">{{ $blockedUsers }}</span>
+                        </button>
+                    </div>
+
+                    <span id="visible-users-count" class="count-pill">
+                        عرض {{ $totalUsers }} من أصل {{ $totalUsers }} مستخدم
+                    </span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 6%;">#</th>
+                                <th style="width: 26%;">اسم المستخدم</th>
+                                <th style="width: 26%;">البريد الإلكتروني</th>
+                                <th style="width: 12%;">الحالة</th>
+                                <th style="width: 12%;">تاريخ التسجيل</th>
+                                <th style="width: 18%;">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            @forelse ($users as $index => $user)
+                                @php
+                                    $isBlocked = (bool) $user->is_blocked;
+                                    $isCurrent = $authUser && ($authUser->id === $user->id) && ($authUser->getTable() === $user->getTable());
+                                @endphp
+
+                                <tr class="user-row {{ $isBlocked ? 'row-blocked' : '' }}"
+                                    data-status="{{ $isBlocked ? 'blocked' : 'active' }}">
+                                    <td class="font-mono text-body-sm text-on-surface-variant">{{ $index + 1 }}</td>
+
+                                    <!-- الاسم -->
+                                    <td>
+                                        <div class="user-name-cell">
+                                            <span class="font-label text-on-surface font-semibold">{{ $user->name }}</span>
+                                            @if ($isCurrent)
+                                                <span class="self-tag">حسابك</span>
+                                            @endif
+                                        </div>
+                                    </td>
+
+                                    <!-- البريد الإلكتروني -->
+                                    <td>
+                                        <span class="font-mono text-body-sm text-on-surface-variant" dir="ltr">
+                                            {{ $user->email }}
+                                        </span>
+                                    </td>
+
+                                    <!-- حالة الحساب -->
+                                    <td>
+                                        @if ($isBlocked)
+                                            <span class="status-badge status-blocked">
+                                                <span aria-hidden="true" class="material-symbols-outlined">block</span>
+                                                <span>محظور</span>
+                                            </span>
+                                        @else
+                                            <span class="status-badge status-active">
+                                                <span aria-hidden="true" class="material-symbols-outlined">check_circle</span>
+                                                <span>نشط</span>
+                                            </span>
+                                        @endif
+                                    </td>
+
+                                    <!-- تاريخ التسجيل -->
+                                    <td class="font-mono text-body-sm text-on-surface-variant">
+                                        {{ $user->created_at?->format('Y-m-d') ?? '—' }}
+                                    </td>
+
+                                    <!-- الإجراءات -->
+                                    <td>
+                                        @if ($isCurrent)
+                                            <span class="text-body-sm text-on-surface-variant">لا يمكن تعديل حالتك</span>
+                                        @else
+                                            <div class="actions-group">
+                                                <!-- فورم الحظر / فك الحظر -->
+                                                <form id="block-form-{{ $user->id }}"
+                                                      action="{{ route('users.block', $user->id) }}"
+                                                      method="POST"
+                                                      class="hidden">
+                                                    @csrf
+                                                    @method('PATCH')
+                                                </form>
+
+                                                <button type="button"
+                                                        class="btn-action {{ $isBlocked ? 'btn-unblock' : 'btn-block' }}"
+                                                        data-action="{{ $isBlocked ? 'unblock' : 'block' }}"
+                                                        data-user-name="{{ $user->name }}"
+                                                        data-form-id="block-form-{{ $user->id }}"
+                                                        onclick="openConfirmModal(this)">
+                                                    <span aria-hidden="true" class="material-symbols-outlined">
+                                                        {{ $isBlocked ? 'lock_open' : 'block' }}
+                                                    </span>
+                                                    <span>{{ $isBlocked ? 'فك الحظر' : 'حظر' }}</span>
+                                                </button>
+
+                                                <!-- فورم الحذف -->
+                                                <form id="delete-form-{{ $user->id }}"
+                                                      action="{{ route('users.destroy', $user->id) }}"
+                                                      method="POST"
+                                                      class="hidden">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                </form>
+
+                                                <button type="button"
+                                                        class="btn-action btn-delete"
+                                                        data-action="delete"
+                                                        data-user-name="{{ $user->name }}"
+                                                        data-form-id="delete-form-{{ $user->id }}"
+                                                        onclick="openConfirmModal(this)">
+                                                    <span aria-hidden="true" class="material-symbols-outlined">delete</span>
+                                                    <span>حذف</span>
+                                                </button>
+                                            </div>
+                                        @endif
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="6" class="empty-cell">لا يوجد مستخدمون مسجلون حالياً.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+
+                <p id="users-empty-filter" class="empty-cell hidden">لا توجد نتائج مطابقة للبحث أو التصفية.</p>
+            </section>
+        </main>
+    </div>
+</div>
+
+<!-- نافذة التأكيد المخصصة (للحظر / فك الحظر / الحذف) -->
+<div id="confirm-modal-overlay" class="modal-overlay hidden" onclick="handleModalBackdrop(event)">
+    <div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+        <div class="confirm-body">
+            <div id="confirm-icon-box" class="confirm-icon-box">
+                <span id="confirm-icon" aria-hidden="true" class="material-symbols-outlined">warning</span>
+            </div>
+            <h2 id="confirm-modal-title" class="font-headline text-headline-sm text-primary">تأكيد الإجراء</h2>
+            <p id="confirm-modal-message" class="font-body text-body-md text-on-surface-variant"></p>
+            <div id="confirm-user-chip" class="confirm-user-chip"></div>
+        </div>
+        <footer class="confirm-footer">
+            <button type="button" class="btn-outline" onclick="closeConfirmModal()">إلغاء</button>
+            <button type="button" id="confirm-submit-btn" class="btn-confirm" onclick="executeConfirmedAction()">تأكيد</button>
+        </footer>
+    </div>
+</div>
+
+<script>
+    let activeStatusFilter = 'all';
+    let pendingFormId = null;
+
+    function toggleSidebar() {
+        const sidebar = document.getElementById('app-sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.toggle('translate-x-full');
+        backdrop.classList.toggle('hidden');
+    }
+
+    // فلترة المستخدمين حسب الحالة والبحث
+    function setStatusFilter(status, btn) {
+        activeStatusFilter = status;
+        document.querySelectorAll('.filter-tab').forEach((t) => t.classList.remove('active'));
+        btn.classList.add('active');
+        filterUsers();
+    }
+
+    function filterUsers() {
+        const query = (document.getElementById('global-user-search')?.value || '').trim().toLowerCase();
+        const rows = Array.from(document.querySelectorAll('.user-row'));
+        let visible = 0;
+
+        rows.forEach((row) => {
+            const matchesStatus = activeStatusFilter === 'all' || row.dataset.status === activeStatusFilter;
+            const matchesText = !query || row.textContent.toLowerCase().includes(query);
+            const show = matchesStatus && matchesText;
+            row.style.display = show ? '' : 'none';
+            if (show) visible++;
+        });
+
+        const emptyMsg = document.getElementById('users-empty-filter');
+        if (emptyMsg && rows.length > 0) {
+            emptyMsg.classList.toggle('hidden', visible > 0);
+        }
+
+        const countEl = document.getElementById('visible-users-count');
+        if (countEl) {
+            countEl.textContent = `عرض ${visible} من أصل ${rows.length} مستخدم`;
+        }
+    }
+
+    // فتح نافذة التأكيد المخصصة بحسب نوع الإجراء
+    const ACTION_MODALS = {
+        block: {
+            title: 'تأكيد حظر المستخدم',
+            message: 'سيتم منع هذا المستخدم من الدخول إلى المنصة وإخراجه من جلسته الحالية فوراً. يمكنك فك الحظر في أي وقت لاحقاً.',
+            icon: 'block',
+            iconClass: 'icon-box-warning',
+            btnText: 'تأكيد الحظر',
+            btnClass: 'btn-confirm-warning',
+        },
+        unblock: {
+            title: 'تأكيد فك الحظر',
+            message: 'سيستعيد هذا المستخدم قدرته على تسجيل الدخول واستخدام المنصة بشكل طبيعي.',
+            icon: 'lock_open',
+            iconClass: 'icon-box-success',
+            btnText: 'تأكيد فك الحظر',
+            btnClass: 'btn-confirm-success',
+        },
+        delete: {
+            title: 'تأكيد حذف المستخدم نهائياً',
+            message: 'هذا الإجراء لا يمكن التراجع عنه، وسيتم حذف حساب المستخدم من قاعدة البيانات بشكل دائم.',
+            icon: 'delete_forever',
+            iconClass: 'icon-box-danger',
+            btnText: 'حذف نهائياً',
+            btnClass: 'btn-confirm-danger',
+        },
+    };
+
+    function openConfirmModal(triggerBtn) {
+        const actionType = triggerBtn.dataset.action;
+        const userName = triggerBtn.dataset.userName;
+        pendingFormId = triggerBtn.dataset.formId;
+
+        const cfg = ACTION_MODALS[actionType];
+        if (!cfg) return;
+
+        const iconBox = document.getElementById('confirm-icon-box');
+        const iconEl = document.getElementById('confirm-icon');
+        const titleEl = document.getElementById('confirm-modal-title');
+        const msgEl = document.getElementById('confirm-modal-message');
+        const chipEl = document.getElementById('confirm-user-chip');
+        const submitBtn = document.getElementById('confirm-submit-btn');
+
+        iconBox.className = `confirm-icon-box ${cfg.iconClass}`;
+        iconEl.textContent = cfg.icon;
+        titleEl.textContent = cfg.title;
+        msgEl.textContent = cfg.message;
+        chipEl.textContent = userName;
+
+        submitBtn.className = `btn-confirm ${cfg.btnClass}`;
+        submitBtn.textContent = cfg.btnText;
+
+        document.getElementById('confirm-modal-overlay').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+        pendingFormId = null;
+        document.getElementById('confirm-modal-overlay').classList.add('hidden');
+    }
+
+    function executeConfirmedAction() {
+        if (!pendingFormId) return;
+        const form = document.getElementById(pendingFormId);
+        if (form) form.submit();
+    }
+
+    function handleModalBackdrop(event) {
+        if (event.target.id === 'confirm-modal-overlay') {
+            closeConfirmModal();
+        }
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeConfirmModal();
+    });
+</script>
+</body>
+</html>

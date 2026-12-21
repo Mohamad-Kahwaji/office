@@ -36,9 +36,28 @@ Route::patch('/talent/{talent}/status', [TalentController::class, 'updateStatus'
 
 Route::get('/profile', [PersonalController::class, 'edit'])->name('profile.edit');
 Route::put('/profile', [PersonalController::class, 'update'])->name('profile.update');
-Route::delete('/attachments/{attachment}', [AttachmentController::class, 'destroy'])
-    ->name('attachments.destroy');
+
+////
+Route::get('/attachments', [AttachmentController::class, 'index'])->name('attachments.index');
+Route::post('/attachments', [AttachmentController::class, 'store'])->name('attachments.store');
+Route::put('/attachments/{attachment}', [AttachmentController::class, 'update'])->name('attachments.update');
+Route::delete('/attachments/{attachment}', [AttachmentController::class, 'destroy'])->name('attachments.destroy');
+////
+Route::patch('/users/{user}/block', [UserController::class, 'block'])->name('users.block');
+/////
+Route::get('/users', [User_managementController::class, 'index'])->name('users.index');
+Route::patch('/users/{user}/block', [User_managementController::class, 'block'])->name('users.block');
+Route::delete('/users/{user}', [User_managementController::class, 'destroy'])->name('users.destroy');
+/////
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::middleware('auth:superAdmin,admin,user')->group(function () {
     Route::get('index', [SuperAdminController::class, 'index'])->name('index');
+});
+
+
+
+Route::middleware(['auth:superAdmin'])->group(function () {
+    Route::get('/admins', [Admin_managementController::class, 'index'])->name('admins.index');
+    Route::patch('/admins/{admin}/block', [Admin_managementController::class, 'block'])->name('admins.block');
+    Route::delete('/admins/{admin}', [Admin_managementController::class, 'destroy'])->name('admins.destroy');
 });
