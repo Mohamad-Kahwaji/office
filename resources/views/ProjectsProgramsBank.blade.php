@@ -103,6 +103,10 @@
                 <span class="font-label text-label-sm">بنية موحدة</span>
             </div>
         </div>
+        <a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors font-label text-label-lg" href="{{ route('reports.index') }}">
+    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">assessment</span>
+    <span>تقارير العمل</span>
+</a>
     </aside>
 
     <!-- Main Workspace Column -->

@@ -3,12 +3,15 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AttachmentController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\MonthlyReportController;
 use App\Http\Controllers\PersonalController;
 use App\Http\Controllers\ProgramDocumentController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\ReportItemController;
 use App\Http\Controllers\StatususerController;
 use App\Http\Controllers\SuperAdminController;
 use App\Http\Controllers\TalentController;
+use App\Http\Controllers\TaskController;
 use App\Http\Controllers\UserController;
 use App\Models\superAdmin;
 use Illuminate\Support\Facades\Route;
@@ -104,3 +107,42 @@ Route::delete('/projects/{project}', [ProjectController::class, 'destroy'])->nam
 Route::post('/program-documents', [ProgramDocumentController::class, 'store'])->name('program_documents.store');
 Route::put('/program-documents/{programDocument}', [ProgramDocumentController::class, 'update'])->name('program_documents.update');
 Route::delete('/program-documents/{programDocument}', [ProgramDocumentController::class, 'destroy'])->name('program_documents.destroy');
+
+
+
+
+// تقارير العمل الشهرية
+Route::get('/reports', [MonthlyReportController::class, 'index'])->name('reports.index');
+Route::post('/reports', [MonthlyReportController::class, 'store'])->name('reports.store');
+Route::get('/reports/{report}', [MonthlyReportController::class, 'show'])->name('reports.show');
+Route::put('/reports/{report}', [MonthlyReportController::class, 'update'])->name('reports.update');
+Route::patch('/reports/{report}/status', [MonthlyReportController::class, 'toggleStatus'])->name('reports.toggleStatus');
+Route::delete('/reports/{report}', [MonthlyReportController::class, 'destroy'])->name('reports.destroy');
+
+// عناصر التقرير (أنشطة، اجتماعات، تحديات، أولويات)
+Route::post('/reports/{report}/events', [ReportItemController::class, 'storeEvent'])->name('reports.events.store');
+Route::delete('/report-events/{event}', [ReportItemController::class, 'destroyEvent'])->name('reports.events.destroy');
+
+Route::post('/reports/{report}/challenges', [ReportItemController::class, 'storeChallenge'])->name('reports.challenges.store');
+Route::delete('/report-challenges/{challenge}', [ReportItemController::class, 'destroyChallenge'])->name('reports.challenges.destroy');
+
+Route::post('/reports/{report}/priorities', [ReportItemController::class, 'storePriority'])->name('reports.priorities.store');
+Route::delete('/report-priorities/{priority}', [ReportItemController::class, 'destroyPriority'])->name('reports.priorities.destroy');
+
+
+Route::get('/reports/{report}/export-excel', [MonthlyReportController::class, 'exportExcel'])
+    ->name('reports.exportExcel');
+
+
+// 1. صلاحيات مشتركة (الكل يشوف مهامه، والأدمن واليوزر يغيّروا الحالة فقط)
+Route::middleware('auth:superAdmin,admin,user')->group(function () {
+    Route::get('/tasks', [TaskController::class, 'index'])->name('tasks.index');
+    Route::patch('/tasks/{task}/status', [TaskController::class, 'updateStatus'])->name('tasks.updateStatus');
+});
+
+// 2. صلاحيات حصرية للـ SuperAdmin فقط (إنشاء، تعديل، حذف)
+Route::middleware('auth:superAdmin')->group(function () {
+    Route::post('/tasks', [TaskController::class, 'store'])->name('tasks.store');
+    Route::put('/tasks/{task}', [TaskController::class, 'update'])->name('tasks.update');
+    Route::delete('/tasks/{task}', [TaskController::class, 'destroy'])->name('tasks.destroy');
+});

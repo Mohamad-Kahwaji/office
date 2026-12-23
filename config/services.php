@@ -13,6 +13,14 @@ return [
     | a conventional file to locate the various service credentials.
     |
     */
+    'report_ai' => [
+        'report_ai' => [
+            'gemini' => [
+                'key'   => env('GEMINI_API_KEY'),
+                'model' => env('GEMINI_MODEL', 'gemini-helium'),
+            ],
+        ],
+    ],
 
     'postmark' => [
         'token' => env('POSTMARK_TOKEN'),

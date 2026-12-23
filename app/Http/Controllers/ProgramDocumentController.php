@@ -43,6 +43,8 @@ class ProgramDocumentController extends Controller
     {
         $programDocument->delete();
 
-        return back()->with('success', 'تم حذف ملف البرنامج بنجاح.');
+        return redirect()->route('projects.index')
+            ->with('success', 'تم حذف ملف البرنامج بنجاح.')
+            ->with('active_tab', 'programs');
     }
 }
