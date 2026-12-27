@@ -6,7 +6,9 @@
 <title>إنشاء حساب مستخدم</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
-<link href="{{ asset('css/Auth/Register.css') }}" rel="stylesheet"/></head>
+<link href="{{ asset('css/Auth/Register.css') }}" rel="stylesheet"/>
+<link href="{{ asset('css/theme-moad-hex.css') }}" rel="stylesheet"/>
+</head>
 <body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col justify-center items-center p-gutter-md lg:p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
 <main class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
 <!-- Institutional Logo & Name -->

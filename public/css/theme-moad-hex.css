@@ -1,0 +1,228 @@
+/* =========================================================
+   الهوية البصرية — وزارة التنمية الإدارية (ملفات Hex)
+   ========================================================= */
+
+
+/* فعّل هذا البلوك إذا أضفت ملفات خط قمرة داخل public/fonts/
+@font-face {
+    font-family: 'itf Qomra Arabic';
+    src: url('../fonts/itfQomraArabic-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'itf Qomra Arabic';
+    src: url('../fonts/itfQomraArabic-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+*/
+
+:root {
+    --color-primary: #002623;
+    --color-primary-hover: #01211f;
+    --color-on-primary: #ffffff;
+    --color-primary-container: #01211f;
+    --color-on-primary-container: #f2eee5;
+    --color-inverse-primary: #cfc3a2;
+    --color-secondary: #b9a779;
+    --color-secondary-hover: #877852;
+    --color-on-secondary: #002623;
+    --color-secondary-container: #f2eee5;
+    --color-secondary-soft: #f2eee5;
+    --color-on-secondary-container: #002623;
+    --color-tertiary: #3d3a3b;
+    --color-tertiary-container: #f2eee5;
+    --color-on-tertiary-container: #002623;
+    --color-success: #15803d;
+    --color-success-hover: #166534;
+    --color-success-bg: #dcfce7;
+    --color-success-text: #15803d;
+    --color-success-border: #86efac;
+    --color-success-container: #dcfce7;
+    --color-on-success-container: #14532d;
+    --color-warning: #877852;
+    --color-warning-hover: #6e6141;
+    --color-warning-solid: #b9a779;
+    --color-warning-bg: #f7f1e1;
+    --color-warning-border: #cfc3a2;
+    --color-warning-container: #f7f1e1;
+    --color-on-warning-container: #5c5032;
+    --color-error: #ba1a1a;
+    --color-error-hover: #93000a;
+    --color-error-bg: #ffdad6;
+    --color-error-text: #93000a;
+    --color-error-border: #f5c2c0;
+    --color-error-container: #ffdad6;
+    --color-on-error-container: #93000a;
+    --color-surface: #f2eee5;
+    --color-surface-low: #faf8f3;
+    --color-surface-card: #ffffff;
+    --color-surface-muted: #ebe5d8;
+    --color-surface-container-lowest: #ffffff;
+    --color-surface-container-low: #faf8f3;
+    --color-on-surface: #000000;
+    --color-on-surface-variant: #646363;
+    --color-outline: #858585;
+    --color-outline-variant: #cfc3a2;
+    --color-scrim: 0, 38, 35;
+    --font-headline: 'itf Qomra Arabic', 'IBM Plex Sans Arabic', sans-serif;
+    --font-body: 'itf Qomra Arabic', 'IBM Plex Sans Arabic', sans-serif;
+    --font-label: 'itf Qomra Arabic', 'IBM Plex Sans Arabic', sans-serif;
+}
+
+
+/* ===== السايدبار والشعار ===== */
+
+.sidebar,
+#app-sidebar {
+    background-color: #002623 !important;
+    color: #ffffff;
+}
+
+.sidebar-brand,
+.sidebar-scope,
+.sidebar-footer,
+.nav-divider,
+#app-sidebar .border-primary-container {
+    border-color: rgba(185, 167, 121, 0.22) !important;
+}
+
+.sidebar-scope,
+#app-sidebar .bg-primary-container\/50 {
+    background-color: rgba(1, 33, 31, 0.85) !important;
+    color: #cfc3a2 !important;
+}
+
+.nav-item:hover,
+#app-sidebar a:not(.bg-secondary):hover {
+    background-color: #093632 !important;
+    color: #b9a779 !important;
+}
+
+.nav-item.active,
+#app-sidebar a.bg-secondary {
+    background-color: #b9a779 !important;
+    color: #002623 !important;
+    font-weight: 700;
+}
+
+.sidebar-ministry-logo {
+    display: block;
+    width: auto;
+    max-width: 196px;
+    max-height: 44px;
+    height: auto;
+    object-fit: contain;
+}
+
+
+/* ===== تحسين التباين للأزرار والروابط والحقول ===== */
+
+.btn-primary:hover {
+    background-color: #01211f;
+    border-color: #b9a779;
+}
+
+.btn-secondary {
+    background-color: #b9a779;
+    color: #000000;
+}
+
+.btn-secondary:hover {
+    background-color: #877852;
+    color: #ffffff;
+}
+
+.profile-role,
+.report-card-period,
+.breadcrumb a:hover,
+.btn-link,
+.text-secondary,
+.kpi-secondary,
+.meta-item .material-symbols-outlined,
+.perm-group-title .material-symbols-outlined {
+    color: #877852 !important;
+}
+
+.kpi-icon-primary {
+    background-color: #f2eee5 !important;
+    color: #002623 !important;
+    border: 1px solid #cfc3a2;
+}
+
+.kpi-icon-secondary {
+    background-color: #f2eee5 !important;
+    color: #877852 !important;
+    border: 1px solid #cfc3a2;
+}
+
+.btn-edit {
+    background-color: #f2eee5 !important;
+    color: #002623 !important;
+    border-color: #cfc3a2 !important;
+}
+
+.btn-edit:hover {
+    background-color: #002623 !important;
+    color: #ffffff !important;
+}
+
+.drive-link {
+    background-color: #f2eee5 !important;
+    color: #002623 !important;
+    border-color: #cfc3a2 !important;
+}
+
+.drive-link:hover {
+    background-color: #b9a779 !important;
+    color: #000000 !important;
+    border-color: #b9a779 !important;
+}
+
+.users-table thead th,
+.data-table thead,
+.media-table thead th {
+    background-color: #faf8f3 !important;
+    color: #3d3a3b !important;
+}
+
+.user-row:hover,
+.media-row:hover,
+.data-table tbody tr:hover,
+.users-table tbody tr:hover {
+    background-color: #faf8f3 !important;
+}
+
+.search-input:focus,
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus,
+.status-select:focus,
+.create-form-input:focus,
+.inline-input:focus,
+.focus\:ring-secondary:focus {
+    border-color: #877852 !important;
+    box-shadow: 0 0 0 2px rgba(185, 167, 121, 0.32) !important;
+}
+
+.sidebar-backdrop,
+.modal-overlay {
+    background-color: rgba(0, 38, 35, 0.58) !important;
+}
+
+.report-card:hover,
+.role-card:hover,
+.task-card:hover {
+    border-color: #b9a779;
+    box-shadow: 0 6px 18px rgba(0, 38, 35, 0.08);
+}
+
+.badge-approved,
+.status-active {
+    background-color: #dcfce7;
+    color: #15803d;
+    border-color: #86efac;
+}

@@ -61,7 +61,7 @@ class TaskController extends Controller
         $admins = $isSuperAdmin ? Admin::select('id', 'name')->orderBy('name')->get() : collect();
         $users  = $isSuperAdmin ? User::select('id', 'name')->orderBy('name')->get() : collect();
 
-        return view('Tasks', compact('tasks', 'stats', 'admins', 'users', 'isSuperAdmin'));
+        return view('TaskManagement', compact('tasks', 'stats', 'admins', 'users', 'isSuperAdmin'));
     }
 
     /**

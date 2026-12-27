@@ -6,27 +6,33 @@
     <title>إدارة المشرفين — منصة الثقافة المؤسسية</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
-    <link href="{{ asset('css/ManagementUser.css') }}" rel="stylesheet"/>
+    <link href="{{ asset('css/ManagementAdmin.css') }}" rel="stylesheet"/>
+    <link href="{{ asset('css/theme-moad-hex.css') }}" rel="stylesheet"/>
 </head>
-<body class="bg-surface text-on-surface font-body min-h-screen">
+<body>
 
 @php
-    $authUser = auth('super_admin')->user()
+    $authUser = auth('superAdmin')->user()
         ?? auth('admin')->user()
         ?? auth('user')->user()
         ?? auth('web')->user();
 
     $roleLabel = match (true) {
-        auth('super_admin')->check() => 'مدير النظام',
-        auth('admin')->check()       => 'مشرف',
-        default                      => 'مستخدم',
+        auth('superAdmin')->check() => 'مدير النظام',
+        auth('admin')->check()      => 'مشرف',
+        default                     => 'مستخدم',
     };
+
+    $userInitials = $authUser?->name
+        ? collect(explode(' ', trim($authUser->name)))->filter()->take(2)->map(fn ($w) => mb_substr($w, 0, 1))->implode(' ')
+        : 'م';
 
     $totalAdmins   = $admins->count();
     $blockedAdmins = $admins->where('is_blocked', true)->count();
     $activeAdmins  = $totalAdmins - $blockedAdmins;
 
-    // تحديد تنسيق وأيقونة رسالة الجلسة تلقائياً حسب نوع الإجراء
+    $openCreateModal = $errors->createAdmin->any();
+
     $successMsg   = session('success');
     $alertVariant = 'alert-success';
     $alertIcon    = 'check_circle';
@@ -41,121 +47,79 @@
         } elseif (str_contains($successMsg, 'حذف')) {
             $alertVariant = 'alert-danger-soft';
             $alertIcon    = 'delete_sweep';
+        } elseif (str_contains($successMsg, 'إنشاء')) {
+            $alertVariant = 'alert-success';
+            $alertIcon    = 'person_add';
         }
     }
 @endphp
 
-<div class="min-h-screen flex flex-col lg:flex-row">
-    <div class="fixed inset-0 bg-scrim/50 z-40 hidden lg:hidden" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+<div class="app-shell">
+    @include('partials.sidebar', ['style' => 'custom'])
 
-    <!-- القائمة الجانبية -->
-    <aside class="fixed lg:static inset-y-0 right-0 z-50 w-64 shrink-0 bg-primary text-on-primary min-h-screen flex flex-col justify-between transition-transform duration-surface-enter translate-x-full lg:translate-x-0" id="app-sidebar">
-        <div class="flex flex-col">
-            <div class="h-16 px-gutter-md border-b border-primary-container flex items-center justify-between gap-gutter-sm">
-                <div class="flex items-center gap-gutter-sm">
-                    <div class="w-9 h-9 rounded bg-secondary text-on-secondary flex items-center justify-center shrink-0">
-                        <span aria-hidden="true" class="material-symbols-outlined text-headline-md">account_balance</span>
-                    </div>
-                    <div class="flex flex-col">
-                        <span class="font-headline text-title-md text-on-primary leading-tight">منصة الثقافة المؤسسية</span>
-                        <span class="font-mono text-label-sm text-inverse-primary">Institutional Culture Hub</span>
-                    </div>
-                </div>
-                <button aria-label="إغلاق القائمة" class="lg:hidden text-on-primary p-1 rounded hover:bg-primary-container" onclick="toggleSidebar()" type="button">
-                    <span aria-hidden="true" class="material-symbols-outlined">close</span>
-                </button>
-            </div>
-            <div class="px-gutter-md py-gutter-sm border-b border-primary-container bg-primary-container/50">
-                <div class="flex items-center justify-between text-on-primary-container">
-                    <span class="font-label text-label-sm">النطاق: إدارة الثقافة المؤسسية</span>
-                    <span aria-hidden="true" class="material-symbols-outlined text-label-lg">corporate_fare</span>
-                </div>
-            </div>
-            <nav aria-label="القائمة الرئيسية" class="p-gutter-sm flex flex-col gap-gutter-xs">
-                <a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors font-label text-label-lg" href="{{ route('index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">dashboard</span>
-                    <span>لوحة التحكم الرئيسية</span>
-                </a>
-                <a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors font-label text-label-lg" href="{{ route('talent.index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">groups</span>
-                    <span>بنك الكفاءات</span>
-                </a>
-                <a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors font-label text-label-lg" href="{{ route('attachments.index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">perm_media</span>
-                    <span>الاستوديو الإعلامي</span>
-                </a>
-                <div class="my-gutter-xs border-t border-primary-container"></div>
-                <a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors font-label text-label-lg" href="{{ route('users.index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">manage_accounts</span>
-                    <span>إدارة المستخدمين</span>
-                </a>
-                <a aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg" href="{{ route('admins.index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">admin_panel_settings</span>
-                    <span>إدارة المشرفين</span>
-                </a>
-            </nav>
-        </div>
-        <div class="p-gutter-md border-t border-primary-container">
-            <div class="flex items-center justify-between text-on-primary-container">
-                <span class="font-mono text-label-sm">v2.4 • Enterprise</span>
-                <span class="font-label text-label-sm">قاعدة سرية محمية</span>
-            </div>
-        </div>
-    </aside>
-
-    <!-- العمود الرئيسي -->
-    <div class="flex-1 flex flex-col min-w-0">
-        <!-- الشريط العلوي -->
-        <header class="sticky top-0 z-30 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
-            <div class="flex items-center gap-gutter-md flex-1">
-                <button aria-label="فتح القائمة الجانبية" class="lg:hidden p-2 rounded border border-outline-variant text-on-surface hover:bg-surface-container-low" onclick="toggleSidebar()" type="button">
+    <div class="main-column">
+        <header class="topbar">
+            <div class="topbar-start">
+                <button aria-label="فتح القائمة الجانبية" class="menu-btn" onclick="toggleSidebar()" type="button">
                     <span aria-hidden="true" class="material-symbols-outlined">menu</span>
                 </button>
-                <div class="relative w-full max-w-md">
-                    <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 text-headline-sm">search</span>
-                    <input id="global-admin-search" oninput="filterAdmins()" class="w-full pr-10 pl-3 py-2 bg-surface-container-low border border-outline-variant rounded text-body-md text-on-surface placeholder:text-outline focus:bg-surface-container-lowest focus:border-secondary focus:ring-secondary" placeholder="ابحث باسم المشرف أو البريد الإلكتروني..." type="search"/>
+                <div class="search-box">
+                    <span aria-hidden="true" class="material-symbols-outlined">search</span>
+                    <input id="global-admin-search"
+                           oninput="filterAdmins()"
+                           class="search-input"
+                           placeholder="ابحث باسم المشرف أو البريد الإلكتروني..."
+                           type="search"/>
                 </div>
             </div>
 
-            <div class="flex items-center gap-gutter-md">
-                <a href="{{ route('profile.edit') }}"
-                   class="inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low hover:border-secondary transition-colors cursor-pointer"
-                   title="الملف الشخصي">
-                    <div class="flex flex-col text-right">
-                        <span class="font-label text-label-md text-on-surface leading-tight">{{ $authUser?->name ?? 'المستخدم' }}</span>
-                        <span class="font-label text-label-sm text-secondary leading-tight">{{ $roleLabel }}</span>
-                    </div>
-                    <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant text-headline-sm">person</span>
-                </a>
+            <div class="topbar-end">
+                <div class="user-cluster">
+                    <div class="user-avatar">{{ $userInitials }}</div>
+                    <a href="{{ route('profile.edit') }}" class="profile-link" title="الملف الشخصي">
+                        <div class="profile-text">
+                            <span class="profile-name">{{ $authUser?->name ?? 'المستخدم' }}</span>
+                            <span class="profile-role">{{ $roleLabel }}</span>
+                        </div>
+                        <span aria-hidden="true" class="material-symbols-outlined">person</span>
+                    </a>
+                </div>
 
-                <form action="{{ route('logout') }}" method="POST" class="inline-flex">
+                <form action="{{ route('logout') }}" method="POST">
                     @csrf
-                    <button type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-outline-variant text-on-surface-variant hover:bg-error-container hover:text-on-error-container hover:border-error transition-colors font-label text-label-md cursor-pointer" title="تسجيل الخروج">
-                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">logout</span>
-                        <span class="hidden md:inline">تسجيل الخروج</span>
+                    <button type="submit" class="logout-btn" title="تسجيل الخروج">
+                        <span aria-hidden="true" class="material-symbols-outlined">logout</span>
+                        <span class="hide-mobile">تسجيل الخروج</span>
                     </button>
                 </form>
             </div>
         </header>
 
-        <!-- المحتوى الرئيسي -->
-        <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
-            <!-- العنوان -->
-            <section class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <main class="page-content">
+            <section class="page-header">
                 <div>
-                    <nav aria-label="مسار الصفحة" class="font-label text-label-md text-on-surface-variant">
-                        <a class="hover:text-secondary" href="{{ route('index') }}">لوحة التحكم</a> / <span>إدارة المشرفين</span>
+                    <nav aria-label="مسار الصفحة" class="breadcrumb">
+                        <a href="{{ route('index') }}">لوحة التحكم</a>
+                        <span> / </span>
+                        <span>إدارة المشرفين</span>
                     </nav>
-                    <h1 class="font-headline text-headline-lg text-primary">إدارة المشرفين</h1>
-                    <p class="font-body text-body-md text-on-surface-variant">مراجعة حسابات المشرفين والتحكم بصلاحية دخولهم للمنصة عبر الحظر أو فك الحظر أو الحذف.</p>
+                    <h1 class="page-title">إدارة المشرفين</h1>
+                    <p class="page-subtitle">إنشاء حسابات المشرفين ومراجعة صلاحية دخولهم للمنصة عبر الحظر أو فك الحظر أو الحذف.</p>
                 </div>
-                <span class="admin-shield-badge">
-                    <span aria-hidden="true" class="material-symbols-outlined text-label-lg">admin_panel_settings</span>
-                    <span>صلاحيات مدير النظام</span>
-                </span>
+
+                <div class="header-actions">
+                    <span class="admin-shield-badge">
+                        <span aria-hidden="true" class="material-symbols-outlined">admin_panel_settings</span>
+                        <span>صلاحيات مدير النظام</span>
+                    </span>
+
+                    <button type="button" class="btn-create-admin" onclick="openCreateAdminModal()">
+                        <span aria-hidden="true" class="material-symbols-outlined">person_add</span>
+                        <span>إنشاء مشرف جديد</span>
+                    </button>
+                </div>
             </section>
 
-            <!-- رسائل التنبيه (حظر / فك حظر / حذف / خطأ) -->
             @if ($successMsg)
                 <div class="flash-alert {{ $alertVariant }}" role="alert">
                     <div class="flash-alert-content">
@@ -180,7 +144,6 @@
                 </div>
             @endif
 
-            <!-- بطاقات الإحصائيات -->
             <section class="kpi-grid">
                 <article class="kpi-card">
                     <div class="kpi-icon kpi-icon-primary">
@@ -213,8 +176,7 @@
                 </article>
             </section>
 
-            <!-- شريط الفلترة وجدول المشرفين -->
-            <section class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+            <section class="panel">
                 <div class="table-toolbar">
                     <div class="filter-tabs" role="tablist" aria-label="تصفية حسب حالة المشرف">
                         <button type="button" class="filter-tab active" data-filter="all" onclick="setStatusFilter('all', this)">
@@ -254,26 +216,21 @@
 
                                 <tr class="user-row {{ $isBlocked ? 'row-blocked' : '' }}"
                                     data-status="{{ $isBlocked ? 'blocked' : 'active' }}">
-                                    <td class="font-mono text-body-sm text-on-surface-variant">{{ $index + 1 }}</td>
+                                    <td class="mono text-muted">{{ $index + 1 }}</td>
 
-                                    <!-- الاسم -->
                                     <td>
                                         <div class="user-name-cell">
-                                            <span class="font-label text-on-surface font-semibold">{{ $admin->name }}</span>
+                                            <span class="admin-name-text">{{ $admin->name }}</span>
                                             @if ($isCurrent)
                                                 <span class="self-tag">حسابك</span>
                                             @endif
                                         </div>
                                     </td>
 
-                                    <!-- البريد الإلكتروني -->
                                     <td>
-                                        <span class="font-mono text-body-sm text-on-surface-variant" dir="ltr">
-                                            {{ $admin->email }}
-                                        </span>
+                                        <span class="mono text-muted" dir="ltr">{{ $admin->email }}</span>
                                     </td>
 
-                                    <!-- حالة الحساب -->
                                     <td>
                                         @if ($isBlocked)
                                             <span class="status-badge status-blocked">
@@ -288,18 +245,15 @@
                                         @endif
                                     </td>
 
-                                    <!-- تاريخ الإضافة -->
-                                    <td class="font-mono text-body-sm text-on-surface-variant">
+                                    <td class="mono text-muted">
                                         {{ $admin->created_at?->format('Y-m-d') ?? '—' }}
                                     </td>
 
-                                    <!-- الإجراءات -->
                                     <td>
                                         @if ($isCurrent)
-                                            <span class="text-body-sm text-on-surface-variant">لا يمكن تعديل حالتك</span>
+                                            <span class="text-muted">لا يمكن تعديل حالتك</span>
                                         @else
                                             <div class="actions-group">
-                                                <!-- فورم الحظر / فك الحظر -->
                                                 <form id="block-admin-form-{{ $admin->id }}"
                                                       action="{{ route('admins.block', $admin->id) }}"
                                                       method="POST"
@@ -320,7 +274,6 @@
                                                     <span>{{ $isBlocked ? 'فك الحظر' : 'حظر' }}</span>
                                                 </button>
 
-                                                <!-- فورم الحذف -->
                                                 <form id="delete-admin-form-{{ $admin->id }}"
                                                       action="{{ route('admins.destroy', $admin->id) }}"
                                                       method="POST"
@@ -344,7 +297,9 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="6" class="empty-cell">لا يوجد مشرفون مسجلون حالياً.</td>
+                                    <td colspan="6" class="empty-cell">
+                                        لا يوجد مشرفون مسجلون حالياً. اضغط على <strong>«إنشاء مشرف جديد»</strong> لإضافة أول مشرف.
+                                    </td>
                                 </tr>
                             @endforelse
                         </tbody>
@@ -357,15 +312,110 @@
     </div>
 </div>
 
-<!-- نافذة التأكيد المخصصة (للحظر / فك الحظر / الحذف) -->
+<!-- Modal 1: إنشاء مشرف جديد -->
+<div id="create-admin-modal"
+     class="modal-overlay {{ $openCreateModal ? '' : 'hidden' }}"
+     onclick="if (event.target.id === 'create-admin-modal') closeCreateAdminModal()">
+    <div class="create-admin-card" role="dialog" aria-modal="true" aria-labelledby="create-admin-title">
+        <div class="create-modal-header">
+            <div class="create-modal-title-wrap">
+                <span aria-hidden="true" class="material-symbols-outlined">person_add</span>
+                <h2 id="create-admin-title" class="modal-heading">إنشاء حساب مشرف جديد</h2>
+            </div>
+            <button type="button" class="modal-close-btn" onclick="closeCreateAdminModal()" aria-label="إغلاق">
+                <span aria-hidden="true" class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <form action="{{ route('admins.store') }}" method="POST" class="create-modal-body">
+            @csrf
+
+            <div class="create-form-group">
+                <label for="admin-name" class="create-form-label">الاسم الكامل *</label>
+                <input id="admin-name"
+                       name="name"
+                       type="text"
+                       class="create-form-input"
+                       value="{{ old('name') }}"
+                       placeholder="أدخل اسم المشرف"
+                       required/>
+                @error('name', 'createAdmin')
+                    <span class="create-field-error">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <div class="create-form-group">
+                <label for="admin-email" class="create-form-label">البريد الإلكتروني *</label>
+                <input id="admin-email"
+                       name="email"
+                       type="email"
+                       dir="ltr"
+                       class="create-form-input"
+                       value="{{ old('email') }}"
+                       placeholder="admin@example.com"
+                       required/>
+                @error('email', 'createAdmin')
+                    <span class="create-field-error">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <div class="create-form-row">
+                <div class="create-form-group">
+                    <label for="admin-password" class="create-form-label">كلمة المرور *</label>
+                    <div class="password-field-wrap">
+                        <input id="admin-password"
+                               name="password"
+                               type="password"
+                               class="create-form-input"
+                               placeholder="8 أحرف على الأقل"
+                               minlength="8"
+                               required/>
+                        <button type="button" class="toggle-pass-btn" onclick="togglePassword('admin-password', this)" aria-label="إظهار أو إخفاء كلمة المرور">
+                            <span aria-hidden="true" class="material-symbols-outlined">visibility</span>
+                        </button>
+                    </div>
+                    @error('password', 'createAdmin')
+                        <span class="create-field-error">{{ $message }}</span>
+                    @enderror
+                </div>
+
+                <div class="create-form-group">
+                    <label for="admin-password-confirm" class="create-form-label">تأكيد كلمة المرور *</label>
+                    <div class="password-field-wrap">
+                        <input id="admin-password-confirm"
+                               name="password_confirmation"
+                               type="password"
+                               class="create-form-input"
+                               placeholder="أعد كتابة كلمة المرور"
+                               minlength="8"
+                               required/>
+                        <button type="button" class="toggle-pass-btn" onclick="togglePassword('admin-password-confirm', this)" aria-label="إظهار أو إخفاء تأكيد كلمة المرور">
+                            <span aria-hidden="true" class="material-symbols-outlined">visibility</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="create-modal-footer">
+                <button type="button" class="btn-outline" onclick="closeCreateAdminModal()">إلغاء</button>
+                <button type="submit" class="btn-create-admin">
+                    <span aria-hidden="true" class="material-symbols-outlined">check</span>
+                    <span>حفظ وإنشاء المشرف</span>
+                </button>
+            </footer>
+        </form>
+    </div>
+</div>
+
+<!-- Modal 2: نافذة التأكيد (حظر / فك حظر / حذف) -->
 <div id="confirm-modal-overlay" class="modal-overlay hidden" onclick="handleModalBackdrop(event)">
     <div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
         <div class="confirm-body">
             <div id="confirm-icon-box" class="confirm-icon-box">
                 <span id="confirm-icon" aria-hidden="true" class="material-symbols-outlined">warning</span>
             </div>
-            <h2 id="confirm-modal-title" class="font-headline text-headline-sm text-primary">تأكيد الإجراء</h2>
-            <p id="confirm-modal-message" class="font-body text-body-md text-on-surface-variant"></p>
+            <h2 id="confirm-modal-title" class="confirm-title">تأكيد الإجراء</h2>
+            <p id="confirm-modal-message" class="confirm-message"></p>
             <div id="confirm-admin-chip" class="confirm-user-chip"></div>
         </div>
         <footer class="confirm-footer">
@@ -379,12 +429,22 @@
     let activeStatusFilter = 'all';
     let pendingFormId = null;
 
-    function toggleSidebar() {
-        const sidebar = document.getElementById('app-sidebar');
-        const backdrop = document.getElementById('sidebar-backdrop');
-        if (!sidebar || !backdrop) return;
-        sidebar.classList.toggle('translate-x-full');
-        backdrop.classList.toggle('hidden');
+    function openCreateAdminModal() {
+        document.getElementById('create-admin-modal')?.classList.remove('hidden');
+        setTimeout(() => document.getElementById('admin-name')?.focus(), 50);
+    }
+
+    function closeCreateAdminModal() {
+        document.getElementById('create-admin-modal')?.classList.add('hidden');
+    }
+
+    function togglePassword(inputId, btn) {
+        const input = document.getElementById(inputId);
+        const icon  = btn.querySelector('.material-symbols-outlined');
+        if (!input || !icon) return;
+        const isHidden = input.type === 'password';
+        input.type = isHidden ? 'text' : 'password';
+        icon.textContent = isHidden ? 'visibility_off' : 'visibility';
     }
 
     function setStatusFilter(status, btn) {
@@ -396,12 +456,12 @@
 
     function filterAdmins() {
         const query = (document.getElementById('global-admin-search')?.value || '').trim().toLowerCase();
-        const rows = Array.from(document.querySelectorAll('.user-row'));
+        const rows  = Array.from(document.querySelectorAll('.user-row'));
         let visible = 0;
 
         rows.forEach((row) => {
             const matchesStatus = activeStatusFilter === 'all' || row.dataset.status === activeStatusFilter;
-            const matchesText = !query || row.textContent.toLowerCase().includes(query);
+            const matchesText   = !query || row.textContent.toLowerCase().includes(query);
             const show = matchesStatus && matchesText;
             row.style.display = show ? '' : 'none';
             if (show) visible++;
@@ -447,8 +507,8 @@
 
     function openConfirmModal(triggerBtn) {
         const actionType = triggerBtn.dataset.action;
-        const adminName = triggerBtn.dataset.adminName;
-        pendingFormId = triggerBtn.dataset.formId;
+        const adminName  = triggerBtn.dataset.adminName;
+        pendingFormId    = triggerBtn.dataset.formId;
 
         const cfg = ACTION_MODALS[actionType];
         if (!cfg) return;
@@ -484,7 +544,10 @@
     }
 
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeConfirmModal();
+        if (e.key === 'Escape') {
+            closeConfirmModal();
+            closeCreateAdminModal();
+        }
     });
 </script>
 </body>

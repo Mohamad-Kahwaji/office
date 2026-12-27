@@ -10,26 +10,26 @@ class StatususerController extends Controller
     {
         $users = User::latest()->get();
 
-        return view('users.status', compact('users'));
+        return view('ManagementUsers', compact('users'));
     }
 
     public function accept(User $user)
     {
-        $user->update(['status' => 'accept']);
+        $user->forceFill(['status' => 'accept'])->save();
 
         return back()->with('success', 'تم قَبول المستخدم الجديد وتفعيل دخوله للمنصة.');
     }
 
     public function rejected(User $user)
     {
-        $user->update(['status' => 'rejected']);
+        $user->forceFill(['status' => 'rejected'])->save();
 
         return back()->with('success', 'تم رفض طلب المستخدم الجديد.');
     }
 
     public function pending(User $user)
     {
-        $user->update(['status' => 'pending']);
+        $user->forceFill(['status' => 'pending'])->save();
 
         return back()->with('success', 'تم تعليق حساب المستخدم وإعادته لقائمة الانتظار.');
     }

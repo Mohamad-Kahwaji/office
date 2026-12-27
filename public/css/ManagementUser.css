@@ -3,40 +3,40 @@
    ========================================= */
 
 :root {
-    --color-primary: #13294b;
+    --color-primary: #00142f;
     --color-on-primary: #ffffff;
-    --color-primary-container: #1f3b68;
-    --color-on-primary-container: #d8e2f3;
-    --color-inverse-primary: #a9c4eb;
-    --color-secondary: #2e7d6b;
+    --color-primary-container: #0f294a;
+    --color-on-primary-container: #d5e3ff;
+    --color-inverse-primary: #b0c8f1;
+    --color-secondary: #006a68;
     --color-on-secondary: #ffffff;
-    --color-secondary-soft: #eaf5f2;
-    --color-surface: #f5f7fa;
-    --color-on-surface: #1b2430;
-    --color-on-surface-variant: #5a6675;
+    --color-secondary-soft: #e0f4f3;
+    --color-surface: #f4f6f9;
+    --color-on-surface: #191c1e;
+    --color-on-surface-variant: #44474e;
     --color-surface-container-lowest: #ffffff;
-    --color-surface-container-low: #eef2f6;
-    --color-outline: #8b95a5;
-    --color-outline-variant: #d6dde6;
-    --color-success: #15803d;
-    --color-success-hover: #166534;
-    --color-success-bg: #dcfce7;
+    --color-surface-container-low: #f8fafc;
+    --color-outline: #6e737b;
+    --color-outline-variant: #d5dae1;
+    --color-success: #15633b;
+    --color-success-hover: #0e472a;
+    --color-success-bg: #e2f5ea;
     --color-success-border: #bbf7d0;
-    --color-warning: #b45309;
-    --color-warning-hover: #92400e;
+    --color-warning: #92400e;
+    --color-warning-hover: #78350f;
     --color-warning-solid: #d97706;
     --color-warning-bg: #fef3c7;
     --color-warning-border: #fde68a;
-    --color-error: #c62828;
-    --color-error-hover: #991b1b;
-    --color-error-container: #fee2e2;
-    --color-on-error-container: #991b1b;
+    --color-error: #ba1a1a;
+    --color-error-hover: #93000a;
+    --color-error-container: #ffdad6;
+    --color-on-error-container: #93000a;
     --color-error-border: #fecaca;
-    --color-scrim: 15, 23, 42;
-    --gutter-xs: 0.375rem;
-    --gutter-sm: 0.75rem;
-    --gutter-md: 1.25rem;
-    --gutter-lg: 1.75rem;
+    --color-scrim: 0, 20, 47;
+    --gutter-xs: 4px;
+    --gutter-sm: 8px;
+    --gutter-md: 16px;
+    --gutter-lg: 24px;
     --font-headline: 'Cairo', sans-serif;
     --font-body: 'IBM Plex Sans Arabic', sans-serif;
     --font-label: 'IBM Plex Sans Arabic', sans-serif;
@@ -1291,4 +1291,60 @@ input[type="search"] {
         padding-left: var(--gutter-lg);
         padding-right: var(--gutter-lg);
     }
+}
+
+
+/* توحيد الأيقونات والسايدبار وألوان التركيز */
+
+.material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+}
+
+.bg-primary-container\/50 {
+    background-color: rgba(15, 41, 74, 0.5);
+}
+
+.focus\:ring-secondary:focus {
+    box-shadow: 0 0 0 2px rgba(0, 106, 104, 0.22);
+}
+
+.text-headline-md {
+    font-size: 20px;
+    line-height: 28px;
+}
+
+.text-headline-sm {
+    font-size: 17px;
+    line-height: 24px;
+}
+
+.text-title-md {
+    font-size: 15px;
+    line-height: 22px;
+}
+
+.text-label-lg {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+}
+
+.text-label-md {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+}
+
+.text-label-sm {
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 500;
 }

@@ -7,6 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
     <link href="{{ asset('css/WorkReports.css') }}" rel="stylesheet"/>
+    <link href="{{ asset('css/theme-moad-hex.css') }}" rel="stylesheet"/>
 </head>
 <body>
 
@@ -27,75 +28,15 @@
 
     $openCreateModal = $errors->createReport->any();
 
-    $approvedCount  = $reports->getCollection()->where('status', 'approved')->count();
-    $draftCount     = $reports->getCollection()->where('status', 'draft')->count();
-    $scheduledCount = $reports->getCollection()->where('generation_type', 'scheduled')->count();
+    $approvedCount  ??= $reports->getCollection()->where('status', 'approved')->count();
+    $draftCount     ??= $reports->getCollection()->where('status', 'draft')->count();
+    $scheduledCount ??= $reports->getCollection()->where('generation_type', 'scheduled')->count();
 @endphp
 
 <div class="app-shell">
-    <div class="sidebar-backdrop hidden" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+    @include('partials.sidebar', ['style' => 'custom'])
 
-    <!-- القائمة الجانبية -->
-    <aside class="sidebar" id="app-sidebar">
-        <div>
-            <div class="sidebar-brand">
-                <div class="brand-group">
-                    <div class="brand-icon">
-                        <span aria-hidden="true" class="material-symbols-outlined">account_balance</span>
-                    </div>
-                    <div class="brand-text">
-                        <span class="brand-title">منصة الثقافة المؤسسية</span>
-                        <span class="brand-sub">Institutional Culture Hub</span>
-                    </div>
-                </div>
-                <button aria-label="إغلاق القائمة" class="sidebar-close" onclick="toggleSidebar()" type="button">
-                    <span aria-hidden="true" class="material-symbols-outlined">close</span>
-                </button>
-            </div>
-
-            <div class="sidebar-scope">
-                <span>النطاق: إدارة الثقافة المؤسسية</span>
-                <span aria-hidden="true" class="material-symbols-outlined">corporate_fare</span>
-            </div>
-
-            <nav aria-label="القائمة الرئيسية" class="sidebar-nav">
-                <a class="nav-item" href="{{ route('index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined">dashboard</span>
-                    <span>لوحة التحكم الرئيسية</span>
-                </a>
-                <a class="nav-item" href="{{ route('talent.index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined">groups</span>
-                    <span>بنك الكفاءات</span>
-                </a>
-                <a class="nav-item" href="{{ route('projects.index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined">folder_managed</span>
-                    <span>بنك المشاريع والبرامج</span>
-                </a>
-                <a aria-current="page" class="nav-item active" href="{{ route('reports.index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined">assessment</span>
-                    <span>تقارير العمل</span>
-                </a>
-                <a class="nav-item" href="{{ route('attachments.index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined">perm_media</span>
-                    <span>الاستوديو الإعلامي</span>
-                </a>
-                <div class="nav-divider"></div>
-                <a class="nav-item" href="{{ route('users.index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined">manage_accounts</span>
-                    <span>إدارة المستخدمين</span>
-                </a>
-            </nav>
-        </div>
-
-        <div class="sidebar-footer">
-            <span class="mono">v2.4 • Enterprise</span>
-            <span>بنية موحدة</span>
-        </div>
-    </aside>
-
-    <!-- العمود الرئيسي -->
     <div class="main-column">
-        <!-- الشريط العلوي -->
         <header class="topbar">
             <div class="topbar-start">
                 <button aria-label="فتح القائمة الجانبية" class="menu-btn" onclick="toggleSidebar()" type="button">
@@ -128,7 +69,6 @@
             </div>
         </header>
 
-        <!-- محتوى الصفحة -->
         <main class="page-content">
             @if (session('success'))
                 <div class="alert alert-success" role="alert">
@@ -144,7 +84,6 @@
                 </div>
             @endif
 
-            <!-- ترويسة الصفحة -->
             <section class="page-header">
                 <div>
                     <h1 class="page-title">تقارير العمل الشهرية</h1>
@@ -158,7 +97,6 @@
                 </div>
             </section>
 
-            <!-- بطاقات الإحصائيات -->
             <section class="kpi-grid">
                 <article class="kpi-card">
                     <span class="kpi-label">إجمالي التقارير</span>
@@ -178,7 +116,6 @@
                 </article>
             </section>
 
-            <!-- شريط الفلترة -->
             <section class="panel">
                 <div class="panel-header">
                     <div class="toolbar">
@@ -202,7 +139,6 @@
                 </div>
             </section>
 
-            <!-- شبكة بطاقات التقارير -->
             <section class="reports-grid" id="reports-grid">
                 @forelse ($reports as $report)
                     <article class="report-card"
@@ -249,30 +185,34 @@
                         </div>
 
                         <div class="report-card-footer">
-                            <a href="{{ route('reports.show', $report->id) }}" class="btn btn-primary btn-sm">
-                                <span aria-hidden="true" class="material-symbols-outlined">open_in_new</span>
-                                <span>فتح وتعبئة التقرير</span>
-                            </a>
+    <a href="{{ route('reports.show', $report->id) }}" class="btn btn-primary btn-sm">
+        <span aria-hidden="true" class="material-symbols-outlined">open_in_new</span>
+        <span>{{ auth()->user()?->can('reports.edit') ? 'فتح وتعبئة التقرير' : 'عرض التقرير' }}</span>
+    </a>
 
-                            <div class="actions-group">
-                                @if (Route::has('reports.exportExcel'))
-                                    <a href="{{ route('reports.exportExcel', $report->id) }}" class="btn btn-success btn-sm" title="تصدير ملف Excel">
-                                        <span aria-hidden="true" class="material-symbols-outlined">download</span>
-                                        <span>Excel</span>
-                                    </a>
-                                @endif
+    <div class="actions-group">
+        @can('reports.export')
+            @if (Route::has('reports.exportExcel'))
+                <a href="{{ route('reports.exportExcel', $report->id) }}" class="btn btn-success btn-sm" title="تصدير ملف Excel">
+                    <span aria-hidden="true" class="material-symbols-outlined">download</span>
+                    <span>Excel</span>
+                </a>
+            @endif
+        @endcan
 
-                                <form action="{{ route('reports.destroy', $report->id) }}"
-                                      method="POST"
-                                      onsubmit="return confirm('هل أنت متأكد من حذف هذا التقرير وكل محتوياته نهائياً؟');">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-danger btn-sm" title="حذف التقرير">
-                                        <span aria-hidden="true" class="material-symbols-outlined">delete</span>
-                                    </button>
-                                </form>
-                            </div>
-                        </div>
+        @can('reports.delete')
+            <form action="{{ route('reports.destroy', $report->id) }}"
+                  method="POST"
+                  onsubmit="return confirm('هل أنت متأكد من حذف هذا التقرير وكل محتوياته نهائياً؟');">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn btn-danger btn-sm" title="حذف التقرير">
+                    <span aria-hidden="true" class="material-symbols-outlined">delete</span>
+                </button>
+            </form>
+        @endcan
+    </div>
+</div>
                     </article>
                 @empty
                     <div class="empty-card">
@@ -366,11 +306,6 @@
 </div>
 
 <script>
-    function toggleSidebar() {
-        document.getElementById('app-sidebar')?.classList.toggle('open');
-        document.getElementById('sidebar-backdrop')?.classList.toggle('hidden');
-    }
-
     function openCreateModal() {
         document.getElementById('create-report-modal')?.classList.remove('hidden');
     }

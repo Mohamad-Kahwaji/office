@@ -3,8 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\MonthlyReport;
-use Illuminate\Http\Request;
 use App\Services\MonthlyReportExcelExporter;
+use App\Services\ReportAiService;
+use Illuminate\Http\Request;
 
 class MonthlyReportController extends Controller
 {
@@ -28,7 +29,8 @@ class MonthlyReportController extends Controller
         ]);
 
         $authUser = auth('superAdmin')->user()
-            ?? auth('admin')->user();
+            ?? auth('admin')->user()
+            ?? auth('user')->user();
 
         $validated['prepared_by']     = $validated['prepared_by'] ?: ($authUser?->name ?? 'غير محدد');
         $validated['generation_type'] = 'manual';
@@ -85,8 +87,34 @@ class MonthlyReportController extends Controller
         return redirect()->route('reports.index')
             ->with('success', 'تم حذف التقرير بنجاح.');
     }
+
     public function exportExcel(MonthlyReport $report, MonthlyReportExcelExporter $exporter)
     {
         return $exporter->download($report);
+    }
+
+    public function generateAiSummary(MonthlyReport $report, ReportAiService $aiService)
+    {
+        $report->loadMissing(['events', 'challenges', 'priorities']);
+
+        if (
+            $report->events->isEmpty()
+            && $report->challenges->isEmpty()
+            && $report->priorities->isEmpty()
+        ) {
+            return back()->with('error', 'أضف أنشطة أو اجتماعات أو تحديات أو أولويات أولاً حتى يتمكن الذكاء الاصطناعي من تلخيص التقرير.');
+        }
+
+        $result = $aiService->generateOverallProgress($report);
+
+        $report->update([
+            'overall_progress' => $result['summary'],
+        ]);
+
+        $message = $result['source'] === 'ai'
+            ? 'تم توليد حالة التقدم العام بالذكاء الاصطناعي بنجاح، يمكنك مراجعتها أو تعديلها.'
+            : 'تعذّر الاتصال بالذكاء الاصطناعي حالياً، فتم توليد ملخص إحصائي احتياطي من بيانات التقرير.';
+
+        return back()->with('success', $message);
     }
 }

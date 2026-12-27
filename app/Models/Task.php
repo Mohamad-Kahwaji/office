@@ -41,7 +41,6 @@ class Task extends Model
         'third'  => 'أولوية ثالثة',
     ];
 
-    // الشخص الموجهة له المهمة (Admin أو User)
     public function assignee(): MorphTo
     {
         return $this->morphTo();
@@ -57,7 +56,6 @@ class Task extends Model
         return self::PRIORITIES[$this->priority] ?? $this->priority;
     }
 
-    // تحويل مدة التنفيذ لصيغة عربية واضحة مثل: 2 ساعة و 15 دقيقة
     public function getFormattedDurationAttribute(): ?string
     {
         if ($this->duration_seconds === null) {

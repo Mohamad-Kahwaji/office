@@ -14,13 +14,14 @@ return [
     |
     */
     'report_ai' => [
-        'report_ai' => [
-            'gemini' => [
-                'key'   => env('GEMINI_API_KEY'),
-                'model' => env('GEMINI_MODEL', 'gemini-helium'),
-            ],
+
+        'gemini' => [
+            'key'   => env('GEMINI_API_KEY'),
+            'model' => env('GEMINI_MODEL', 'gemini-3.5-flash-lite'),
         ],
     ],
+
+
 
     'postmark' => [
         'token' => env('POSTMARK_TOKEN'),

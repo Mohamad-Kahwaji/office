@@ -1860,3 +1860,54 @@ select {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
+
+
+/* إصلاح سهم القوائم المنسدلة للعربية (RTL) وتوحيد لون التركيز */
+
+select {
+    background-position: left 0.5rem center;
+    padding-left: 2.5rem;
+    padding-right: 0.75rem;
+}
+
+[type='text']:focus,
+[type='email']:focus,
+[type='url']:focus,
+[type='password']:focus,
+[type='number']:focus,
+[type='date']:focus,
+[type='month']:focus,
+[type='search']:focus,
+textarea:focus,
+select:focus {
+    border-color: rgb(var(--color-secondary));
+    --tw-ring-color: rgb(var(--color-secondary) / 0.25);
+}
+
+
+/* الكلاسات الناقصة ببعض الملفات وتثبيت السايدبار بالديسكتوب */
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.hover\:border-secondary:hover {
+    border-color: rgb(var(--color-secondary));
+}
+
+.hover\:border-error:hover {
+    border-color: rgb(var(--color-error));
+}
+
+@media (min-width: 1024px) {
+    #app-sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+    }
+}

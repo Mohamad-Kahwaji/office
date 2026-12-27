@@ -1,0 +1,184 @@
+/* =========================================================
+   الهوية البصرية — وزارة التنمية الإدارية (ملفات Tailwind RGB)
+   ========================================================= */
+
+
+/* فعّل هذا البلوك إذا أضفت ملفات خط قمرة داخل public/fonts/
+@font-face {
+    font-family: 'itf Qomra Arabic';
+    src: url('../fonts/itfQomraArabic-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'itf Qomra Arabic';
+    src: url('../fonts/itfQomraArabic-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+*/
+
+:root {
+    --color-primary: 0 38 35;
+    /* #002623 أخضر أساسي */
+    --color-on-primary: 255 255 255;
+    /* #FFFFFF */
+    --color-primary-container: 1 33 31;
+    /* #01211F أخضر أغمق */
+    --color-on-primary-container: 242 238 229;
+    /* #F2EEE5 نص السايدبار */
+    --color-inverse-primary: 207 195 162;
+    /* #CFC3A2 ذهبي فاتح */
+    --color-secondary: 185 167 121;
+    /* #B9A779 ذهبي أساسي */
+    --color-on-secondary: 0 38 35;
+    /* #002623 نص على الذهبي */
+    --color-secondary-container: 242 238 229;
+    /* #F2EEE5 */
+    --color-on-secondary-container: 135 120 82;
+    /* #877852 ذهبي غامق */
+    --color-tertiary: 61 58 59;
+    /* #3D3A3B فحمي */
+    --color-on-tertiary: 255 255 255;
+    --color-tertiary-container: 242 238 229;
+    /* #F2EEE5 */
+    --color-on-tertiary-container: 0 38 35;
+    /* #002623 */
+    --color-success: 34 197 94;
+    /* #22C55E أخضر النجاح */
+    --color-on-success: 255 255 255;
+    --color-success-container: 220 252 231;
+    /* #DCFCE7 */
+    --color-on-success-container: 21 128 61;
+    /* #15803D */
+    --color-warning: 135 120 82;
+    /* #877852 */
+    --color-on-warning: 255 255 255;
+    --color-warning-container: 247 241 225;
+    /* #F7F1E1 */
+    --color-on-warning-container: 92 80 50;
+    /* #5C5032 */
+    --color-error: 186 26 26;
+    /* #BA1A1A */
+    --color-on-error: 255 255 255;
+    --color-error-container: 255 218 214;
+    /* #FFDAD6 */
+    --color-on-error-container: 147 0 10;
+    /* #93000A */
+    --color-background: 242 238 229;
+    /* #F2EEE5 خلفية الصفحة */
+    --color-on-background: 0 0 0;
+    /* #000000 */
+    --color-surface: 242 238 229;
+    /* #F2EEE5 */
+    --color-surface-dim: 230 224 210;
+    --color-surface-bright: 255 255 255;
+    /* #FFFFFF */
+    --color-surface-container-lowest: 255 255 255;
+    --color-surface-container-low: 250 248 243;
+    /* #FAF8F3 */
+    --color-surface-container: 235 229 216;
+    /* #EBE5D8 */
+    --color-surface-container-high: 224 217 202;
+    --color-surface-container-highest: 207 195 162;
+    --color-on-surface: 0 0 0;
+    /* #000000 */
+    --color-surface-variant: 235 229 216;
+    --color-on-surface-variant: 100 99 99;
+    /* #646363 رمادي غامق */
+    --color-outline: 133 133 133;
+    /* #858585 رمادي وسط */
+    --color-outline-variant: 207 195 162;
+    /* #CFC3A2 ذهبي فاتح */
+    --color-inverse-surface: 1 33 31;
+    /* #01211F */
+    --color-inverse-on-surface: 242 238 229;
+    --color-shadow: 0 38 35;
+    --color-scrim: 0 38 35;
+}
+
+
+/* توحيد الخط في كل عناصر Tailwind */
+
+body,
+.font-body,
+.font-headline,
+.font-label,
+.font-title {
+    font-family: 'itf Qomra Arabic', 'IBM Plex Sans Arabic', sans-serif !important;
+}
+
+
+/* تحسين السايدبار والشعار */
+
+#app-sidebar {
+    background-color: #002623 !important;
+}
+
+#app-sidebar .border-primary-container {
+    border-color: rgba(185, 167, 121, 0.22) !important;
+}
+
+#app-sidebar .bg-primary-container\/50 {
+    background-color: rgba(1, 33, 31, 0.85) !important;
+    color: #cfc3a2 !important;
+}
+
+#app-sidebar a:not(.bg-secondary):hover {
+    background-color: #093632 !important;
+    color: #b9a779 !important;
+}
+
+#app-sidebar a.bg-secondary {
+    background-color: #b9a779 !important;
+    color: #002623 !important;
+    font-weight: 700;
+}
+
+.sidebar-ministry-logo {
+    display: block;
+    width: auto;
+    max-width: 196px;
+    max-height: 44px;
+    height: auto;
+    object-fit: contain;
+}
+
+
+/* تباين النصوص الذهبية والـ hover على الخلفيات الفاتحة */
+
+.text-secondary {
+    color: #877852 !important;
+}
+
+.hover\:bg-on-secondary-container:hover {
+    background-color: #877852 !important;
+    color: #ffffff !important;
+}
+
+.drive-link {
+    background-color: #f2eee5 !important;
+    color: #002623 !important;
+    border-color: #cfc3a2 !important;
+}
+
+.drive-link:hover {
+    background-color: #b9a779 !important;
+    color: #000000 !important;
+}
+
+[type='text']:focus,
+[type='email']:focus,
+[type='url']:focus,
+[type='password']:focus,
+[type='number']:focus,
+[type='date']:focus,
+[type='month']:focus,
+[type='search']:focus,
+textarea:focus,
+select:focus {
+    border-color: #877852 !important;
+    --tw-ring-color: rgba(185, 167, 121, 0.35) !important;
+}

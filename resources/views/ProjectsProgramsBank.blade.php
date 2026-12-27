@@ -7,8 +7,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
     <link href="{{ asset('css/ProjectsProgramsBank.css') }}" rel="stylesheet"/>
+    <link href="{{ asset('css/theme-moad-tw.css') }}" rel="stylesheet"/>
 </head>
-<body class="bg-surface text-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<body class="bg-surface text-on-surface font-body" style="min-height: 100vh;">
 
 @php
     $authUser ??= auth('superAdmin')->user()
@@ -47,71 +48,10 @@
     }
 @endphp
 
-<div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
-    <div class="fixed inset-0 bg-scrim/50 z-40 hidden lg:hidden" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+<div class="flex flex-col lg:flex-row" style="min-height: 100vh;">
+    @include('partials.sidebar')
 
-    <!-- Permanent Right-Side Navigation Sidebar -->
-    <aside class="fixed lg:static inset-y-0 right-0 z-50 w-64 shrink-0 bg-primary text-on-primary min-h-[1024px] flex flex-col justify-between transition-transform duration-surface-enter translate-x-full lg:translate-x-0" data-stitch-vh="min-h-[1024px]===min-h-screen" id="app-sidebar">
-        <div class="flex flex-col">
-            <div class="h-16 px-gutter-md border-b border-primary-container flex items-center justify-between gap-gutter-sm">
-                <div class="flex items-center gap-gutter-sm">
-                    <div class="w-9 h-9 rounded bg-secondary text-on-secondary flex items-center justify-center shrink-0">
-                        <span aria-hidden="true" class="material-symbols-outlined text-headline-md">account_balance</span>
-                    </div>
-                    <div class="flex flex-col">
-                        <span class="font-headline text-title-md text-on-primary leading-tight">منصة الثقافة المؤسسية</span>
-                        <span class="font-mono text-label-sm text-inverse-primary">Institutional Culture Hub</span>
-                    </div>
-                </div>
-                <button aria-label="إغلاق القائمة" class="lg:hidden text-on-primary p-1 rounded hover:bg-primary-container" onclick="toggleSidebar()" type="button">
-                    <span aria-hidden="true" class="material-symbols-outlined">close</span>
-                </button>
-            </div>
-            <div class="px-gutter-md py-gutter-sm border-b border-primary-container bg-primary-container/50">
-                <div class="flex items-center justify-between text-on-primary-container">
-                    <span class="font-label text-label-sm">النطاق: إدارة الثقافة المؤسسية</span>
-                    <span aria-hidden="true" class="material-symbols-outlined text-label-lg">corporate_fare</span>
-                </div>
-            </div>
-            <nav aria-label="القائمة الرئيسية" class="p-gutter-sm flex flex-col gap-gutter-xs">
-                <a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors font-label text-label-lg" href="{{ route('index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">dashboard</span>
-                    <span>لوحة التحكم الرئيسية</span>
-                </a>
-                <a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors font-label text-label-lg" href="{{ route('talent.index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">groups</span>
-                    <span>بنك الكفاءات</span>
-                </a>
-                <a aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg" href="{{ route('projects.index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">folder_managed</span>
-                    <span>بنك المشاريع والبرامج</span>
-                </a>
-                <a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors font-label text-label-lg" href="{{ route('attachments.index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">perm_media</span>
-                    <span>الاستوديو الإعلامي</span>
-                </a>
-                <div class="my-gutter-xs border-t border-primary-container"></div>
-                <a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors font-label text-label-lg" href="{{ route('users.index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">manage_accounts</span>
-                    <span>إدارة المستخدمين</span>
-                </a>
-            </nav>
-        </div>
-        <div class="p-gutter-md border-t border-primary-container">
-            <div class="flex items-center justify-between text-on-primary-container">
-                <span class="font-mono text-label-sm">v2.4 • Enterprise</span>
-                <span class="font-label text-label-sm">بنية موحدة</span>
-            </div>
-        </div>
-        <a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors font-label text-label-lg" href="{{ route('reports.index') }}">
-    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">assessment</span>
-    <span>تقارير العمل</span>
-</a>
-    </aside>
-
-    <!-- Main Workspace Column -->
     <div class="flex-1 flex flex-col min-w-0">
-        <!-- Global Top Header -->
         <header class="sticky top-0 z-30 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
             <div class="flex items-center gap-gutter-md flex-1">
                 <button aria-label="فتح القائمة الجانبية" class="lg:hidden p-2 rounded border border-outline-variant text-on-surface" onclick="toggleSidebar()" type="button">
@@ -122,6 +62,7 @@
                     <input id="global-bank-search" oninput="filterCurrentProjects()" class="w-full pr-10 pl-3 py-2 bg-surface-container-low border border-outline-variant rounded text-body-md text-on-surface focus:bg-surface-container-lowest focus:border-secondary" placeholder="ابحث في المشاريع الحالية..." type="search"/>
                 </div>
             </div>
+
             <div class="flex items-center gap-gutter-md">
                 <div class="hidden sm:flex items-center gap-gutter-sm">
                     <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-headline text-label-lg shrink-0">{{ $userInitials }}</div>
@@ -135,6 +76,7 @@
                         <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant text-headline-sm">person</span>
                     </a>
                 </div>
+
                 <form action="{{ route('logout') }}" method="POST" class="inline-flex">
                     @csrf
                     <button type="submit"
@@ -147,9 +89,7 @@
             </div>
         </header>
 
-        <!-- Main Content -->
         <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
-            <!-- رسائل التنبيه -->
             @if (session('success'))
                 <div class="alert-success-banner" role="alert">
                     <span aria-hidden="true" class="material-symbols-outlined">check_circle</span>
@@ -171,20 +111,18 @@
                 </div>
             @endif
 
-            <!-- Module Header + 3-Section Tabs -->
             <section class="flex flex-col gap-gutter-md">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
                     <div>
                         <h1 class="font-headline text-headline-lg text-primary">بنك المشاريع والبرامج</h1>
                         <p class="font-body text-body-md text-on-surface-variant">إدارة المشاريع الحالية، الأرشيف الموحد للمشاريع الأخرى، ومستودع ملفات البرامج عبر Google Drive.</p>
                     </div>
-                    <button class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-primary text-on-primary rounded font-label text-label-lg hover:bg-primary-container" onclick="openProjectModal()" type="button">
+                    <button class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-primary text-on-primary rounded font-label text-label-lg hover:bg-primary-container cursor-pointer" onclick="openProjectModal()" type="button">
                         <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">add</span>
                         <span>إضافة مشروع جديد</span>
                     </button>
                 </div>
 
-                <!-- 3 Exact Section Tabs -->
                 <div aria-label="أقسام بنك المشاريع والبرامج" class="flex flex-wrap gap-gutter-xs border-b border-outline-variant" role="tablist">
                     <button id="tab-btn-current"
                             aria-selected="{{ $activeTab === 'current' ? 'true' : 'false' }}"
@@ -213,11 +151,8 @@
                 </div>
             </section>
 
-            <!-- ===================================================== -->
-            <!-- SECTION 1: المشاريع الحالية                            -->
-            <!-- ===================================================== -->
+            <!-- القسم 1: المشاريع الحالية -->
             <section class="{{ $activeTab === 'current' ? 'flex' : 'hidden' }} flex-col gap-gutter-md" id="tab-current">
-                <!-- بطاقات الإحصائيات السريعة -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
                     <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
                         <span class="font-label text-label-md text-on-surface-variant">إجمالي المشاريع الحالية</span>
@@ -237,7 +172,6 @@
                     </article>
                 </div>
 
-                <!-- بطاقات المشاريع -->
                 <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-md items-stretch" id="current-projects-grid">
                     @forelse ($currentProjects as $project)
                         @php
@@ -263,7 +197,7 @@
 
                             <div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
                                 <button type="button"
-                                        class="flex-1 py-gutter-xs px-gutter-sm border border-outline-variant rounded font-label text-label-md text-primary hover:bg-surface-container-low"
+                                        class="flex-1 py-gutter-xs px-gutter-sm border border-outline-variant rounded font-label text-label-md text-primary hover:bg-surface-container-low cursor-pointer"
                                         data-update-url="{{ route('projects.update', $project->id) }}"
                                         data-archive-url="{{ route('projects.toggleArchive', $project->id) }}"
                                         data-delete-url="{{ route('projects.destroy', $project->id) }}"
@@ -304,9 +238,7 @@
                 </p>
             </section>
 
-            <!-- ===================================================== -->
-            <!-- SECTION 2: المشاريع الأخرى (الأرشيف الموحد)            -->
-            <!-- ===================================================== -->
+            <!-- القسم 2: المشاريع الأخرى (الأرشيف الموحد) -->
             <section class="{{ $activeTab === 'archive' ? 'flex' : 'hidden' }} flex-col gap-gutter-md" id="tab-archive">
                 <div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
                     <div class="p-gutter-md border-b border-outline-variant bg-surface-container-low flex flex-wrap items-center justify-between gap-gutter-md">
@@ -362,48 +294,58 @@
                                             {{ $dateRef?->format('Y-m-d') ?? '—' }}
                                         </td>
                                         <td class="px-gutter-md py-gutter-sm">
-                                            <div class="actions-group">
-                                                <form action="{{ route('projects.toggleArchive', $project->id) }}" method="POST" class="inline-flex">
-                                                    @csrf
-                                                    @method('PATCH')
-                                                    <button type="submit" class="btn-action btn-save">
-                                                        <span aria-hidden="true" class="material-symbols-outlined">unarchive</span>
-                                                        <span>نقل للحالية</span>
-                                                    </button>
-                                                </form>
+    @canany(['projects.archive', 'projects.edit', 'projects.delete'])
+        <div class="actions-group">
+            @can('projects.archive')
+                <form action="{{ route('projects.toggleArchive', $project->id) }}" method="POST" class="inline-flex">
+                    @csrf
+                    @method('PATCH')
+                    <button type="submit" class="btn-action btn-save">
+                        <span aria-hidden="true" class="material-symbols-outlined">unarchive</span>
+                        <span>نقل للحالية</span>
+                    </button>
+                </form>
+            @endcan
 
-                                                <button type="button"
-                                                        class="btn-action btn-edit"
-                                                        data-update-url="{{ route('projects.update', $project->id) }}"
-                                                        data-archive-url="{{ route('projects.toggleArchive', $project->id) }}"
-                                                        data-delete-url="{{ route('projects.destroy', $project->id) }}"
-                                                        data-title="{{ $project->title }}"
-                                                        data-description="{{ $project->description }}"
-                                                        data-beneficiary="{{ $project->beneficiary }}"
-                                                        data-directorate-id="{{ $project->directorate_id }}"
-                                                        data-manager-name="{{ $project->manager_name }}"
-                                                        data-category="{{ $project->category }}"
-                                                        data-start-date="{{ $project->start_date?->format('Y-m-d') }}"
-                                                        data-end-date="{{ $project->end_date?->format('Y-m-d') }}"
-                                                        data-is-archived="1"
-                                                        onclick="openProjectDetail(this)">
-                                                    <span aria-hidden="true" class="material-symbols-outlined">edit</span>
-                                                    <span>تعديل</span>
-                                                </button>
+            @can('projects.edit')
+                <button type="button"
+                        class="btn-action btn-edit"
+                        data-update-url="{{ route('projects.update', $project->id) }}"
+                        data-archive-url="{{ route('projects.toggleArchive', $project->id) }}"
+                        data-delete-url="{{ route('projects.destroy', $project->id) }}"
+                        data-title="{{ $project->title }}"
+                        data-description="{{ $project->description }}"
+                        data-beneficiary="{{ $project->beneficiary }}"
+                        data-directorate-id="{{ $project->directorate_id }}"
+                        data-manager-name="{{ $project->manager_name }}"
+                        data-category="{{ $project->category }}"
+                        data-start-date="{{ $project->start_date?->format('Y-m-d') }}"
+                        data-end-date="{{ $project->end_date?->format('Y-m-d') }}"
+                        data-is-archived="1"
+                        onclick="openProjectDetail(this)">
+                    <span aria-hidden="true" class="material-symbols-outlined">edit</span>
+                    <span>تعديل</span>
+                </button>
+            @endcan
 
-                                                <form action="{{ route('projects.destroy', $project->id) }}"
-                                                      method="POST"
-                                                      onsubmit="return confirm('هل أنت متأكد من حذف هذا المشروع نهائياً؟');"
-                                                      class="inline-flex">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn-action btn-delete">
-                                                        <span aria-hidden="true" class="material-symbols-outlined">delete</span>
-                                                        <span>حذف</span>
-                                                    </button>
-                                                </form>
-                                            </div>
-                                        </td>
+            @can('projects.delete')
+                <form action="{{ route('projects.destroy', $project->id) }}"
+                      method="POST"
+                      onsubmit="return confirm('هل أنت متأكد من حذف هذا المشروع نهائياً؟');"
+                      class="inline-flex">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn-action btn-delete">
+                        <span aria-hidden="true" class="material-symbols-outlined">delete</span>
+                        <span>حذف</span>
+                    </button>
+                </form>
+            @endcan
+        </div>
+    @else
+        <span class="text-body-sm text-on-surface-variant">—</span>
+    @endcanany
+</td>
                                     </tr>
                                 @empty
                                     <tr>
@@ -418,9 +360,7 @@
                 </div>
             </section>
 
-            <!-- ===================================================== -->
-            <!-- SECTION 3: بنك البرامج (مستودع روابط Google Drive)    -->
-            <!-- ===================================================== -->
+            <!-- القسم 3: بنك البرامج (مستودع روابط Google Drive) -->
             <section class="{{ $activeTab === 'programs' ? 'flex' : 'hidden' }} flex-col gap-gutter-md" id="tab-programs">
                 <div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
                     <div class="p-gutter-md border-b border-outline-variant bg-surface-container-low flex flex-wrap items-center justify-between gap-gutter-md">
@@ -459,7 +399,6 @@
                             <tbody class="divide-y divide-outline-variant" id="doc-tbody">
                                 @forelse ($documents as $doc)
                                     <tr class="doc-row" data-id="{{ $doc->id }}" data-category="{{ $doc->category }}">
-                                        <!-- اسم الملف -->
                                         <td class="px-gutter-md py-gutter-sm">
                                             <span class="doc-view font-label text-body-md text-primary font-semibold">{{ $doc->title }}</span>
                                             <input type="text"
@@ -471,7 +410,6 @@
                                                    required/>
                                         </td>
 
-                                        <!-- التصنيف -->
                                         <td class="px-gutter-md py-gutter-sm">
                                             <span class="doc-view doc-cat-badge">{{ $docCategories[$doc->category] ?? $doc->category }}</span>
                                             <select name="category"
@@ -484,12 +422,10 @@
                                             </select>
                                         </td>
 
-                                        <!-- تاريخ الإضافة -->
                                         <td class="px-gutter-md py-gutter-sm font-mono text-body-sm text-on-surface-variant">
                                             {{ $doc->created_at?->format('Y-m-d') ?? '—' }}
                                         </td>
 
-                                        <!-- معاينة وتحميل مباشر -->
                                         <td class="px-gutter-md py-gutter-sm">
                                             <div class="doc-view drive-actions">
                                                 <a href="{{ $doc->file_path }}"
@@ -517,46 +453,57 @@
                                                    required/>
                                         </td>
 
-                                        <!-- الإجراءات -->
                                         <td class="px-gutter-md py-gutter-sm">
-                                            <form id="edit-doc-form-{{ $doc->id }}"
-                                                  action="{{ route('program_documents.update', $doc->id) }}"
-                                                  method="POST"
-                                                  class="hidden">
-                                                @csrf
-                                                @method('PUT')
-                                            </form>
+    @canany(['programs.edit', 'programs.delete'])
+        @can('programs.edit')
+            <form id="edit-doc-form-{{ $doc->id }}"
+                  action="{{ route('program_documents.update', $doc->id) }}"
+                  method="POST"
+                  class="hidden">
+                @csrf
+                @method('PUT')
+            </form>
+        @endcan
 
-                                            <div class="doc-view actions-group">
-                                                <button type="button" onclick="enableDocEdit({{ $doc->id }})" class="btn-action btn-edit">
-                                                    <span aria-hidden="true" class="material-symbols-outlined">edit</span>
-                                                    <span>تعديل</span>
-                                                </button>
+        <div class="doc-view actions-group">
+            @can('programs.edit')
+                <button type="button" onclick="enableDocEdit({{ $doc->id }})" class="btn-action btn-edit">
+                    <span aria-hidden="true" class="material-symbols-outlined">edit</span>
+                    <span>تعديل</span>
+                </button>
+            @endcan
 
-                                                <form action="{{ route('program_documents.destroy', $doc->id) }}"
-                                                      method="POST"
-                                                      onsubmit="return confirm('هل أنت متأكد من حذف هذا الملف؟');"
-                                                      class="inline-flex">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn-action btn-delete">
-                                                        <span aria-hidden="true" class="material-symbols-outlined">delete</span>
-                                                        <span>حذف</span>
-                                                    </button>
-                                                </form>
-                                            </div>
+            @can('programs.delete')
+                <form action="{{ route('program_documents.destroy', $doc->id) }}"
+                      method="POST"
+                      onsubmit="return confirm('هل أنت متأكد من حذف هذا الملف؟');"
+                      class="inline-flex">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn-action btn-delete">
+                        <span aria-hidden="true" class="material-symbols-outlined">delete</span>
+                        <span>حذف</span>
+                    </button>
+                </form>
+            @endcan
+        </div>
 
-                                            <div class="doc-edit hidden actions-group">
-                                                <button type="submit" form="edit-doc-form-{{ $doc->id }}" class="btn-action btn-save">
-                                                    <span aria-hidden="true" class="material-symbols-outlined">check</span>
-                                                    <span>حفظ</span>
-                                                </button>
-                                                <button type="button" onclick="cancelDocEdit({{ $doc->id }})" class="btn-action btn-cancel">
-                                                    <span aria-hidden="true" class="material-symbols-outlined">close</span>
-                                                    <span>إلغاء</span>
-                                                </button>
-                                            </div>
-                                        </td>
+        @can('programs.edit')
+            <div class="doc-edit hidden actions-group">
+                <button type="submit" form="edit-doc-form-{{ $doc->id }}" class="btn-action btn-save">
+                    <span aria-hidden="true" class="material-symbols-outlined">check</span>
+                    <span>حفظ</span>
+                </button>
+                <button type="button" onclick="cancelDocEdit({{ $doc->id }})" class="btn-action btn-cancel">
+                    <span aria-hidden="true" class="material-symbols-outlined">close</span>
+                    <span>إلغاء</span>
+                </button>
+            </div>
+        @endcan
+    @else
+        <span class="text-body-sm text-on-surface-variant">—</span>
+    @endcanany
+</td>
                                     </tr>
                                 @empty
                                     <tr>
@@ -574,9 +521,7 @@
     </div>
 </div>
 
-<!-- ===================================================== -->
-<!-- Modal 1: إضافة مشروع جديد                             -->
-<!-- ===================================================== -->
+<!-- Modal 1: إضافة مشروع جديد -->
 <div class="{{ $openCreateProject ? '' : 'hidden' }} fixed inset-0 z-50 bg-scrim/60 flex items-center justify-center p-gutter-md overflow-y-auto"
      id="project-modal"
      onclick="if (event.target.id === 'project-modal') closeProjectModal()">
@@ -661,9 +606,7 @@
     </div>
 </div>
 
-<!-- ===================================================== -->
-<!-- Modal 2: تفاصيل وتعديل المشروع                        -->
-<!-- ===================================================== -->
+<!-- Modal 2: تفاصيل وتعديل المشروع -->
 <div class="hidden fixed inset-0 z-50 bg-scrim/60 flex items-center justify-center p-gutter-md overflow-y-auto"
      id="project-detail-modal"
      onclick="if (event.target.id === 'project-detail-modal') closeProjectDetail()">
@@ -756,9 +699,7 @@
     </div>
 </div>
 
-<!-- ===================================================== -->
-<!-- Modal 3: إضافة ملف جديد لبنك البرامج (Google Drive)   -->
-<!-- ===================================================== -->
+<!-- Modal 3: إضافة ملف جديد لبنك البرامج (Google Drive) -->
 <div class="{{ $openCreateDoc ? '' : 'hidden' }} fixed inset-0 z-50 bg-scrim/60 flex items-center justify-center p-gutter-md overflow-y-auto"
      id="doc-modal"
      onclick="if (event.target.id === 'doc-modal') closeDocModal()">
@@ -805,15 +746,6 @@
 </div>
 
 <script>
-    function toggleSidebar() {
-        const sidebar = document.getElementById('app-sidebar');
-        const backdrop = document.getElementById('sidebar-backdrop');
-        if (!sidebar || !backdrop) return;
-        sidebar.classList.toggle('translate-x-full');
-        backdrop.classList.toggle('hidden');
-    }
-
-    // التنقل بين التبويبات الثلاثة
     function switchTab(tabKey, btn) {
         ['current', 'archive', 'programs'].forEach((key) => {
             const section = document.getElementById(`tab-${key}`);
@@ -834,7 +766,6 @@
         });
     }
 
-    // مودال إضافة مشروع
     function openProjectModal() {
         document.getElementById('project-modal')?.classList.remove('hidden');
     }
@@ -842,7 +773,6 @@
         document.getElementById('project-modal')?.classList.add('hidden');
     }
 
-    // مودال تفاصيل وتعديل مشروع
     function openProjectDetail(btn) {
         document.getElementById('edit-project-form').action   = btn.dataset.updateUrl;
         document.getElementById('delete-project-form').action = btn.dataset.deleteUrl;
@@ -868,7 +798,6 @@
         }
     }
 
-    // مودال إضافة ملف برنامج
     function openDocModal() {
         document.getElementById('doc-modal')?.classList.remove('hidden');
     }
@@ -876,7 +805,6 @@
         document.getElementById('doc-modal')?.classList.add('hidden');
     }
 
-    // التعديل المباشر لملفات بنك البرامج
     function enableDocEdit(id) {
         document.querySelectorAll('.doc-row.is-editing').forEach((r) => cancelDocEdit(r.dataset.id));
         const row = document.querySelector(`.doc-row[data-id="${id}"]`);
@@ -897,7 +825,6 @@
         row.querySelectorAll('.doc-view').forEach((el) => el.classList.remove('hidden'));
     }
 
-    // بحث المشاريع الحالية
     function filterCurrentProjects() {
         const query = (document.getElementById('global-bank-search')?.value || '').trim().toLowerCase();
         const cards = Array.from(document.querySelectorAll('.current-project-card'));
@@ -915,7 +842,6 @@
         }
     }
 
-    // فلترة الأرشيف الموحد
     function filterArchiveRows() {
         const query = (document.getElementById('archive-search')?.value || '').trim().toLowerCase();
         const cat   = document.getElementById('archive-cat')?.value || '';
@@ -938,7 +864,6 @@
         }
     }
 
-    // فلترة بنك البرامج
     function filterDocs() {
         const query = (document.getElementById('doc-search')?.value || '').trim().toLowerCase();
         const cat   = document.getElementById('doc-cat')?.value || '';

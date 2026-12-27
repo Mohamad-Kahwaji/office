@@ -20,17 +20,17 @@ return new class extends Migration
                 ->nullOnDelete();
             $table->foreignId('specialization_id')
                 ->nullable()
-                ->constrained('specialization')
-                ->nullOnDelete();;
+                ->constrained('specializations')
+                ->nullOnDelete();
             $table->unsignedTinyInteger('experience_years')->default(0);
             $table->foreignId('skills_id')
                 ->nullable()
                 ->constrained('skills')
-                ->nullOnDelete();;
+                ->nullOnDelete();
             $table->foreignId('directorate_id')
                 ->nullable()
-                ->constrained('directorate')
-                ->nullOnDelete();;
+                ->constrained('directorates')
+                ->nullOnDelete();
             $table->enum('status', ['new', 'reject', 'accept', 'under_review'])->default('new');
             $table->timestamps();
         });

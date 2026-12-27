@@ -3,63 +3,65 @@
 namespace App\Http\Controllers;
 
 use App\Models\Specialization;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class SpecializationController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        return redirect()->route('settings.index')->with('active_tab', 'specializations');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $table = (new Specialization())->getTable();
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255', Rule::unique($table, 'name')],
+        ], [
+            'name.required' => 'يرجى إدخال اسم الاختصاص.',
+            'name.unique'   => 'هذا الاختصاص مضاف مسبقاً.',
+        ]);
+
+        Specialization::create(['name' => trim($validated['name'])]);
+
+        return back()
+            ->with('active_tab', 'specializations')
+            ->with('success', 'تمت إضافة الاختصاص بنجاح.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Specialization $specialization)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Specialization $specialization)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Specialization $specialization)
     {
-        //
+        $table = $specialization->getTable();
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255', Rule::unique($table, 'name')->ignore($specialization->id)],
+        ], [
+            'name.required' => 'يرجى إدخال اسم الاختصاص.',
+            'name.unique'   => 'يوجد اختصاص آخر بنفس هذا الاسم.',
+        ]);
+
+        $specialization->update(['name' => trim($validated['name'])]);
+
+        return back()
+            ->with('active_tab', 'specializations')
+            ->with('success', 'تم تحديث الاختصاص بنجاح.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Specialization $specialization)
     {
-        //
+        try {
+            $specialization->delete();
+        } catch (QueryException $e) {
+            return back()
+                ->with('active_tab', 'specializations')
+                ->with('error', 'لا يمكن حذف هذا الاختصاص لارتباطه بسجلات قائمة.');
+        }
+
+        return back()
+            ->with('active_tab', 'specializations')
+            ->with('success', 'تم حذف الاختصاص بنجاح.');
     }
 }

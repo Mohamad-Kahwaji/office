@@ -7,6 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
     <link href="{{ asset('css/TaskManagement.css') }}" rel="stylesheet"/>
+    <link href="{{ asset('css/theme-moad-hex.css') }}" rel="stylesheet"/>
 </head>
 <body>
 
@@ -30,73 +31,9 @@
 @endphp
 
 <div class="app-shell">
-    <div class="sidebar-backdrop hidden" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+    @include('partials.sidebar', ['style' => 'custom'])
 
-    <!-- القائمة الجانبية -->
-    <aside class="sidebar" id="app-sidebar">
-        <div>
-            <div class="sidebar-brand">
-                <div class="brand-group">
-                    <div class="brand-icon">
-                        <span aria-hidden="true" class="material-symbols-outlined">account_balance</span>
-                    </div>
-                    <div class="brand-text">
-                        <span class="brand-title">منصة الثقافة المؤسسية</span>
-                        <span class="brand-sub">Institutional Culture Hub</span>
-                    </div>
-                </div>
-                <button aria-label="إغلاق القائمة" class="sidebar-close" onclick="toggleSidebar()" type="button">
-                    <span aria-hidden="true" class="material-symbols-outlined">close</span>
-                </button>
-            </div>
-
-            <div class="sidebar-scope">
-                <span>النطاق: إدارة الثقافة المؤسسية</span>
-                <span aria-hidden="true" class="material-symbols-outlined">corporate_fare</span>
-            </div>
-
-            <nav aria-label="القائمة الرئيسية" class="sidebar-nav">
-                <a class="nav-item" href="{{ route('index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined">dashboard</span>
-                    <span>لوحة التحكم الرئيسية</span>
-                </a>
-                <a aria-current="page" class="nav-item active" href="{{ route('tasks.index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined">task_alt</span>
-                    <span>إدارة المهام</span>
-                </a>
-                <a class="nav-item" href="{{ route('talent.index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined">groups</span>
-                    <span>بنك الكفاءات</span>
-                </a>
-                <a class="nav-item" href="{{ route('projects.index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined">folder_managed</span>
-                    <span>بنك المشاريع والبرامج</span>
-                </a>
-                <a class="nav-item" href="{{ route('reports.index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined">assessment</span>
-                    <span>تقارير العمل</span>
-                </a>
-                <a class="nav-item" href="{{ route('attachments.index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined">perm_media</span>
-                    <span>الاستوديو الإعلامي</span>
-                </a>
-                <div class="nav-divider"></div>
-                <a class="nav-item" href="{{ route('users.index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined">manage_accounts</span>
-                    <span>إدارة المستخدمين</span>
-                </a>
-            </nav>
-        </div>
-
-        <div class="sidebar-footer">
-            <span class="mono">v2.4 • Enterprise</span>
-            <span>بنية موحدة</span>
-        </div>
-    </aside>
-
-    <!-- العمود الرئيسي -->
     <div class="main-column">
-        <!-- الشريط العلوي -->
         <header class="topbar">
             <div class="topbar-start">
                 <button aria-label="فتح القائمة الجانبية" class="menu-btn" onclick="toggleSidebar()" type="button">
@@ -125,7 +62,6 @@
             </div>
         </header>
 
-        <!-- محتوى الصفحة -->
         <main class="page-content">
             @if (session('success'))
                 <div class="alert alert-success" role="alert">
@@ -152,7 +88,6 @@
                 </div>
             @endif
 
-            <!-- ترويسة الصفحة -->
             <section class="page-header">
                 <div>
                     <h1 class="page-title">{{ $isSuperAdmin ? 'إدارة وتوزيع المهام' : 'المهام الموكلة إليّ' }}</h1>
@@ -173,7 +108,6 @@
                 @endif
             </section>
 
-            <!-- بطاقات الإحصائيات الخمس -->
             <section class="kpi-grid">
                 <article class="kpi-card">
                     <span class="kpi-label">إجمالي المهام</span>
@@ -197,7 +131,6 @@
                 </article>
             </section>
 
-            <!-- شريط البحث والفلترة -->
             <section class="panel">
                 <form method="GET" action="{{ route('tasks.index') }}" class="filter-form">
                     <div class="filter-search">
@@ -231,7 +164,6 @@
                 </form>
             </section>
 
-            <!-- قائمة المهام -->
             <section class="tasks-list">
                 @forelse ($tasks as $task)
                     @php
@@ -266,7 +198,6 @@
                             <p class="task-description">{{ $task->description }}</p>
                         @endif
 
-                        <!-- تفاصيل الموظف والتواريخ التلقائية -->
                         <div class="task-meta-grid">
                             <div class="meta-item">
                                 <span aria-hidden="true" class="material-symbols-outlined">person</span>
@@ -306,28 +237,31 @@
                             </div>
                         @endif
 
-                        <!-- شريط تحديث الحالة وأزرار السوبر أدمن -->
                         <div class="task-footer">
-                            <form action="{{ route('tasks.updateStatus', $task->id) }}"
-                                  method="POST"
-                                  class="status-control"
-                                  id="status-form-{{ $task->id }}">
-                                @csrf
-                                @method('PATCH')
-                                <label for="status-select-{{ $task->id }}" class="form-label">تحديث الحالة:</label>
-                                <select id="status-select-{{ $task->id }}"
-                                        name="status"
-                                        class="status-select"
-                                        data-current="{{ $task->status }}"
-                                        data-task-id="{{ $task->id }}"
-                                        data-task-title="{{ $task->title }}"
-                                        data-action="{{ route('tasks.updateStatus', $task->id) }}"
-                                        onchange="handleStatusChange(this)">
-                                    @foreach (\App\Models\Task::STATUSES as $key => $label)
-                                        <option value="{{ $key }}" @selected($task->status === $key)>{{ $label }}</option>
-                                    @endforeach
-                                </select>
-                            </form>
+                            @can('tasks.status')
+                                <form action="{{ route('tasks.updateStatus', $task->id) }}"
+                                      method="POST"
+                                      class="status-control"
+                                      id="status-form-{{ $task->id }}">
+                                    @csrf
+                                    @method('PATCH')
+                                    <label for="status-select-{{ $task->id }}" class="form-label">تحديث الحالة:</label>
+                                    <select id="status-select-{{ $task->id }}"
+                                            name="status"
+                                            class="status-select"
+                                            data-current="{{ $task->status }}"
+                                            data-task-id="{{ $task->id }}"
+                                            data-task-title="{{ $task->title }}"
+                                            data-action="{{ route('tasks.updateStatus', $task->id) }}"
+                                            onchange="handleStatusChange(this)">
+                                        @foreach (\App\Models\Task::STATUSES as $key => $label)
+                                            <option value="{{ $key }}" @selected($task->status === $key)>{{ $label }}</option>
+                                        @endforeach
+                                    </select>
+                                </form>
+                            @else
+                                <span class="text-muted">الحالة الحالية: <strong>{{ $task->status_label }}</strong></span>
+                            @endcan
 
                             @if ($isSuperAdmin)
                                 <div class="admin-actions">
@@ -376,9 +310,8 @@
     </div>
 </div>
 
-<!-- ================================================= -->
-<!-- Modal 1: ملاحظة الرفض الإجبارية (للجميع)           -->
-<!-- ================================================= -->
+@can('tasks.status')
+<!-- Modal 1: ملاحظة الرفض الإجبارية -->
 <div class="modal-overlay hidden" id="reject-modal" onclick="if (event.target.id === 'reject-modal') cancelRejectModal()">
     <div class="modal-box">
         <div class="modal-header">
@@ -414,11 +347,10 @@
         </form>
     </div>
 </div>
+@endcan
 
 @if ($isSuperAdmin)
-<!-- ================================================= -->
-<!-- Modal 2: إنشاء مهمة جديدة (SuperAdmin فقط)         -->
-<!-- ================================================= -->
+<!-- Modal 2: إنشاء مهمة جديدة (SuperAdmin فقط) -->
 <div class="modal-overlay {{ $openCreateModal ? '' : 'hidden' }}"
      id="create-task-modal"
      onclick="if (event.target.id === 'create-task-modal') closeModal('create-task-modal')">
@@ -490,9 +422,7 @@
     </div>
 </div>
 
-<!-- ================================================= -->
-<!-- Modal 3: تعديل مهمة (SuperAdmin فقط)               -->
-<!-- ================================================= -->
+<!-- Modal 3: تعديل مهمة (SuperAdmin فقط) -->
 <div class="modal-overlay {{ $openEditModal ? '' : 'hidden' }}"
      id="edit-task-modal"
      onclick="if (event.target.id === 'edit-task-modal') closeModal('edit-task-modal')">
@@ -574,11 +504,6 @@
 <script>
     let activeRejectSelect = null;
 
-    function toggleSidebar() {
-        document.getElementById('app-sidebar')?.classList.toggle('open');
-        document.getElementById('sidebar-backdrop')?.classList.toggle('hidden');
-    }
-
     function openModal(id) {
         document.getElementById(id)?.classList.remove('hidden');
     }
@@ -587,7 +512,6 @@
         document.getElementById(id)?.classList.add('hidden');
     }
 
-    // عند تغيير الحالة: لو "مرفوض" يفتح مودال الملاحظة الإجباري، وإلا يرسل الفورم مباشرة
     function handleStatusChange(selectEl) {
         const newStatus = selectEl.value;
 
@@ -613,7 +537,6 @@
         closeModal('reject-modal');
     }
 
-    // تعبئة وفتح مودال التعديل للـ SuperAdmin
     function openEditModal(btn) {
         document.getElementById('edit-task-form').action = btn.dataset.action;
         document.getElementById('edit-task-id').value = btn.dataset.id;

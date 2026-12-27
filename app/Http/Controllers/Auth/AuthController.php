@@ -17,33 +17,42 @@ class AuthController extends Controller
     }
     public function login(Request $request)
     {
-        $login = $request->validate([
-            'email' => ['required', 'email'],
+        $credentials = $request->validate([
+            'email'    => ['required', 'email'],
             'password' => ['required', 'string'],
         ]);
+
         $remember = $request->boolean('remember');
-        $guards = [
-            'superadmin' => 'resources\views\ExecutiveDashboard.blade.php',
-            'admin' => 'resources\views\ExecutiveDashboard.blade.php',
-            'user' => 'resources\views\ExecutiveDashboard.blade.php',
-        ];
-        foreach ($guards as $guard => $route) {
-            if (Auth::guard($guard)->attempt($login, $remember)) {
+        $guards   = ['superAdmin', 'admin', 'user'];
+
+        foreach ($guards as $guard) {
+            if (Auth::guard($guard)->attempt($credentials, $remember)) {
+                $account = Auth::guard($guard)->user();
+
+                // فحص الحظر للمشرف والمستخدم قبل إكمال الدخول
+                if ($guard !== 'superAdmin' && ($account->is_blocked ?? false)) {
+                    Auth::guard($guard)->logout();
+
+                    return back()
+                        ->withErrors([
+                            'email' => 'تم حظر حسابك من الدخول إلى المنصة، يرجى التواصل مع الإدارة.',
+                        ])
+                        ->onlyInput('email');
+                }
+
+                // إنهاء أي جلسة غارد أخرى لمنع تداخل الحسابات
+                foreach ($guards as $otherGuard) {
+                    if ($otherGuard !== $guard && Auth::guard($otherGuard)->check()) {
+                        Auth::guard($otherGuard)->logout();
+                    }
+                }
+
                 $request->session()->regenerate();
+
                 return redirect()->route('index');
             }
         }
-        if (Auth::guard('user')->attempt($login)) {
-            if (Auth::guard('user')->user()->is_blocked) {
-                Auth::guard('user')->logout();
 
-                return back()->withErrors([
-                    'email' => 'تم حظر حسابك من الدخول إلى المنصة، يرجى التواصل مع الإدارة.',
-                ]);
-            }
-            $request->session()->regenerate();
-            return redirect()->route('index');
-        }
         return back()
             ->withErrors(['email' => 'البريد الإلكتروني أو كلمة المرور غير صحيحة.'])
             ->onlyInput('email');
@@ -75,7 +84,7 @@ class AuthController extends Controller
 
     public function logout(Request $request): RedirectResponse
     {
-        foreach (['super_admin', 'admin', 'user'] as $guard) {
+        foreach (['superAdmin', 'admin', 'user'] as $guard) {
             if (Auth::guard($guard)->check()) {
                 Auth::guard($guard)->logout();
             }
@@ -84,6 +93,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('');
+        return redirect()->route('login');
     }
 }

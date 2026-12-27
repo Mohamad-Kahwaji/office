@@ -15,6 +15,9 @@ class ReportAiService
      *
      * @return array{summary: string, source: 'ai'|'fallback'}
      */
+
+
+
     public function generateOverallProgress(MonthlyReport $report): array
     {
         $report->loadMissing(['events', 'challenges', 'priorities']);

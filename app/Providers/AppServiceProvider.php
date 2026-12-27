@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use App\Models\SuperAdmin;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Gate;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +21,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Gate::before(function ($user, string $ability) {
+            return $user instanceof SuperAdmin ? true : null;
+        });
     }
 }

@@ -7,34 +7,32 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
     <link href="{{ asset('css/ManagementUser.css') }}" rel="stylesheet"/>
+    <link href="{{ asset('css/theme-moad-hex.css') }}" rel="stylesheet"/>
 </head>
-<body class="bg-surface text-on-surface font-body min-h-screen">
+<body class="bg-surface text-on-surface font-body" style="min-height: 100vh;">
 
 @php
-    $authUser = auth('super_admin')->user()
+    $authUser = auth('superAdmin')->user()
         ?? auth('admin')->user()
         ?? auth('user')->user()
         ?? auth('web')->user();
 
     $roleLabel = match (true) {
-        auth('super_admin')->check() => 'مدير النظام',
-        auth('admin')->check()       => 'مشرف',
-        default                      => 'مستخدم',
+        auth('superAdmin')->check() => 'مدير النظام',
+        auth('admin')->check()      => 'مشرف',
+        default                     => 'مستخدم',
     };
 
-    // تبويب 1: المستخدمون المقبولون في المنصة (إدارة الحظر والحذف)
     $managedUsers = $users->filter(fn ($u) => ($u->status ?? 'accept') === 'accept')->values();
     $totalManaged = $managedUsers->count();
     $blockedUsers = $managedUsers->where('is_blocked', true)->count();
     $activeUsers  = $totalManaged - $blockedUsers;
 
-    // تبويب 2: طلبات تسجيل المستخدمين الجدد (معلّق / مقبول / مرفوض)
     $totalAllUsers = $users->count();
     $pendingUsers  = $users->where('status', 'pending')->count();
     $acceptedUsers = $users->filter(fn ($u) => ($u->status ?? 'accept') === 'accept')->count();
     $rejectedUsers = $users->where('status', 'rejected')->count();
 
-    // تحديد تنسيق وأيقونة رسالة الجلسة + التبويب النشط تلقائياً بعد تنفيذ الإجراء
     $successMsg   = session('success');
     $alertVariant = 'alert-success';
     $alertIcon    = 'check_circle';
@@ -66,63 +64,10 @@
     }
 @endphp
 
-<div class="min-h-screen flex flex-col lg:flex-row">
-    <div class="fixed inset-0 bg-scrim/50 z-40 hidden lg:hidden" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+<div class="flex flex-col lg:flex-row" style="min-height: 100vh;">
+    @include('partials.sidebar')
 
-    <!-- القائمة الجانبية -->
-    <aside class="fixed lg:static inset-y-0 right-0 z-50 w-64 shrink-0 bg-primary text-on-primary min-h-screen flex flex-col justify-between transition-transform duration-surface-enter translate-x-full lg:translate-x-0" id="app-sidebar">
-        <div class="flex flex-col">
-            <div class="h-16 px-gutter-md border-b border-primary-container flex items-center justify-between gap-gutter-sm">
-                <div class="flex items-center gap-gutter-sm">
-                    <div class="w-9 h-9 rounded bg-secondary text-on-secondary flex items-center justify-center shrink-0">
-                        <span aria-hidden="true" class="material-symbols-outlined text-headline-md">account_balance</span>
-                    </div>
-                    <div class="flex flex-col">
-                        <span class="font-headline text-title-md text-on-primary leading-tight">منصة الثقافة المؤسسية</span>
-                        <span class="font-mono text-label-sm text-inverse-primary">Institutional Culture Hub</span>
-                    </div>
-                </div>
-                <button aria-label="إغلاق القائمة" class="lg:hidden text-on-primary p-1 rounded hover:bg-primary-container" onclick="toggleSidebar()" type="button">
-                    <span aria-hidden="true" class="material-symbols-outlined">close</span>
-                </button>
-            </div>
-            <div class="px-gutter-md py-gutter-sm border-b border-primary-container bg-primary-container/50">
-                <div class="flex items-center justify-between text-on-primary-container">
-                    <span class="font-label text-label-sm">النطاق: إدارة الثقافة المؤسسية</span>
-                    <span aria-hidden="true" class="material-symbols-outlined text-label-lg">corporate_fare</span>
-                </div>
-            </div>
-            <nav aria-label="القائمة الرئيسية" class="p-gutter-sm flex flex-col gap-gutter-xs">
-                <a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors font-label text-label-lg" href="{{ route('index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">dashboard</span>
-                    <span>لوحة التحكم الرئيسية</span>
-                </a>
-                <a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors font-label text-label-lg" href="{{ route('talent.index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">groups</span>
-                    <span>بنك الكفاءات</span>
-                </a>
-                <a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors font-label text-label-lg" href="{{ route('attachments.index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">perm_media</span>
-                    <span>الاستوديو الإعلامي</span>
-                </a>
-                <div class="my-gutter-xs border-t border-primary-container"></div>
-                <a aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg" href="{{ route('users.index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">manage_accounts</span>
-                    <span>إدارة المستخدمين</span>
-                </a>
-            </nav>
-        </div>
-        <div class="p-gutter-md border-t border-primary-container">
-            <div class="flex items-center justify-between text-on-primary-container">
-                <span class="font-mono text-label-sm">v2.4 • Enterprise</span>
-                <span class="font-label text-label-sm">قاعدة سرية محمية</span>
-            </div>
-        </div>
-    </aside>
-
-    <!-- العمود الرئيسي -->
     <div class="flex-1 flex flex-col min-w-0">
-        <!-- الشريط العلوي -->
         <header class="sticky top-0 z-30 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
             <div class="flex items-center gap-gutter-md flex-1">
                 <button aria-label="فتح القائمة الجانبية" class="lg:hidden p-2 rounded border border-outline-variant text-on-surface hover:bg-surface-container-low" onclick="toggleSidebar()" type="button">
@@ -155,9 +100,7 @@
             </div>
         </header>
 
-        <!-- المحتوى الرئيسي -->
         <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
-            <!-- العنوان -->
             <section class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
                 <div>
                     <nav aria-label="مسار الصفحة" class="font-label text-label-md text-on-surface-variant">
@@ -172,7 +115,6 @@
                 </span>
             </section>
 
-            <!-- شريط التنقل بين الواجهتين (بنفس تصميم التبويبات العلوية) -->
             <nav class="page-tabs-bar" role="tablist" aria-label="أقسام إدارة المستخدمين">
                 <button type="button"
                         role="tab"
@@ -195,7 +137,6 @@
                 </button>
             </nav>
 
-            <!-- رسائل التنبيه الاحترافية -->
             @if ($successMsg)
                 <div class="flash-alert {{ $alertVariant }}" role="alert">
                     <div class="flash-alert-content">
@@ -220,11 +161,8 @@
                 </div>
             @endif
 
-            <!-- ===================================================== -->
-            <!-- الواجهة الأولى: إدارة المستخدمين (حظر / فك حظر / حذف) -->
-            <!-- ===================================================== -->
+            <!-- الواجهة الأولى: إدارة المستخدمين -->
             <div id="panel-manage" class="tab-panel {{ $defaultTab === 'manage' ? '' : 'hidden' }}">
-                <!-- بطاقات الإحصائيات -->
                 <section class="kpi-grid">
                     <article class="kpi-card">
                         <div class="kpi-icon kpi-icon-primary">
@@ -257,7 +195,6 @@
                     </article>
                 </section>
 
-                <!-- شريط الفلترة وجدول المستخدمين -->
                 <section class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
                     <div class="table-toolbar">
                         <div class="filter-tabs" role="tablist" aria-label="تصفية حسب حالة الحساب">
@@ -337,45 +274,43 @@
                                             @if ($isCurrent)
                                                 <span class="text-body-sm text-on-surface-variant">لا يمكن تعديل حالتك</span>
                                             @else
-                                                <div class="actions-group">
-                                                    <form id="block-form-{{ $user->id }}"
-                                                          action="{{ route('users.block', $user->id) }}"
-                                                          method="POST"
-                                                          class="hidden">
-                                                        @csrf
-                                                        @method('PATCH')
-                                                    </form>
+                                                @canany(['users.block', 'users.delete'])
+                                                    <div class="actions-group">
+                                                        @can('users.block')
+                                                            <form id="block-form-{{ $user->id }}" action="{{ route('users.block', $user->id) }}" method="POST" class="hidden">
+                                                                @csrf
+                                                                @method('PATCH')
+                                                            </form>
+                                                            <button type="button"
+                                                                    class="btn-action {{ $isBlocked ? 'btn-unblock' : 'btn-block' }}"
+                                                                    data-action="{{ $isBlocked ? 'unblock' : 'block' }}"
+                                                                    data-user-name="{{ $user->name }}"
+                                                                    data-form-id="block-form-{{ $user->id }}"
+                                                                    onclick="openConfirmModal(this)">
+                                                                <span aria-hidden="true" class="material-symbols-outlined">{{ $isBlocked ? 'lock_open' : 'block' }}</span>
+                                                                <span>{{ $isBlocked ? 'فك الحظر' : 'حظر' }}</span>
+                                                            </button>
+                                                        @endcan
 
-                                                    <button type="button"
-                                                            class="btn-action {{ $isBlocked ? 'btn-unblock' : 'btn-block' }}"
-                                                            data-action="{{ $isBlocked ? 'unblock' : 'block' }}"
-                                                            data-user-name="{{ $user->name }}"
-                                                            data-form-id="block-form-{{ $user->id }}"
-                                                            onclick="openConfirmModal(this)">
-                                                        <span aria-hidden="true" class="material-symbols-outlined">
-                                                            {{ $isBlocked ? 'lock_open' : 'block' }}
-                                                        </span>
-                                                        <span>{{ $isBlocked ? 'فك الحظر' : 'حظر' }}</span>
-                                                    </button>
-
-                                                    <form id="delete-form-{{ $user->id }}"
-                                                          action="{{ route('users.destroy', $user->id) }}"
-                                                          method="POST"
-                                                          class="hidden">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                    </form>
-
-                                                    <button type="button"
-                                                            class="btn-action btn-delete"
-                                                            data-action="delete"
-                                                            data-user-name="{{ $user->name }}"
-                                                            data-form-id="delete-form-{{ $user->id }}"
-                                                            onclick="openConfirmModal(this)">
-                                                        <span aria-hidden="true" class="material-symbols-outlined">delete</span>
-                                                        <span>حذف</span>
-                                                    </button>
-                                                </div>
+                                                        @can('users.delete')
+                                                            <form id="delete-form-{{ $user->id }}" action="{{ route('users.destroy', $user->id) }}" method="POST" class="hidden">
+                                                                @csrf
+                                                                @method('DELETE')
+                                                            </form>
+                                                            <button type="button"
+                                                                    class="btn-action btn-delete"
+                                                                    data-action="delete"
+                                                                    data-user-name="{{ $user->name }}"
+                                                                    data-form-id="delete-form-{{ $user->id }}"
+                                                                    onclick="openConfirmModal(this)">
+                                                                <span aria-hidden="true" class="material-symbols-outlined">delete</span>
+                                                                <span>حذف</span>
+                                                            </button>
+                                                        @endcan
+                                                    </div>
+                                                @else
+                                                    <span class="text-body-sm text-on-surface-variant">للعرض فقط</span>
+                                                @endcanany
                                             @endif
                                         </td>
                                     </tr>
@@ -392,11 +327,8 @@
                 </section>
             </div>
 
-            <!-- =========================================================== -->
-            <!-- الواجهة الثانية: طلبات التسجيل الجديدة (قبول / تعليق / رفض) -->
-            <!-- =========================================================== -->
+            <!-- الواجهة الثانية: طلبات التسجيل الجديدة -->
             <div id="panel-requests" class="tab-panel {{ $defaultTab === 'requests' ? '' : 'hidden' }}">
-                <!-- بطاقات إحصائيات الطلبات -->
                 <section class="kpi-grid kpi-grid-4">
                     <article class="kpi-card">
                         <div class="kpi-icon kpi-icon-warning">
@@ -439,7 +371,6 @@
                     </article>
                 </section>
 
-                <!-- جدول طلبات التسجيل -->
                 <section class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
                     <div class="table-toolbar">
                         <div class="filter-tabs" role="tablist" aria-label="تصفية حسب حالة الطلب">
@@ -528,64 +459,68 @@
                                         </td>
 
                                         <td>
-                                            <div class="actions-group">
-                                                @if ($reqStatus !== 'accept')
-                                                    <form id="accept-form-{{ $user->id }}"
-                                                          action="{{ route('users.status.accept', $user->id) }}"
-                                                          method="POST"
-                                                          class="hidden">
-                                                        @csrf
-                                                        @method('PATCH')
-                                                    </form>
-                                                    <button type="button"
-                                                            class="btn-action btn-accept"
-                                                            data-action="accept"
-                                                            data-user-name="{{ $user->name }}"
-                                                            data-form-id="accept-form-{{ $user->id }}"
-                                                            onclick="openConfirmModal(this)">
-                                                        <span aria-hidden="true" class="material-symbols-outlined">check_circle</span>
-                                                        <span>قبول</span>
-                                                    </button>
-                                                @endif
+                                            @can('users.status')
+                                                <div class="actions-group">
+                                                    @if ($reqStatus !== 'accept')
+                                                        <form id="accept-form-{{ $user->id }}"
+                                                              action="{{ route('users.status.accept', $user->id) }}"
+                                                              method="POST"
+                                                              class="hidden">
+                                                            @csrf
+                                                            @method('PATCH')
+                                                        </form>
+                                                        <button type="button"
+                                                                class="btn-action btn-accept"
+                                                                data-action="accept"
+                                                                data-user-name="{{ $user->name }}"
+                                                                data-form-id="accept-form-{{ $user->id }}"
+                                                                onclick="openConfirmModal(this)">
+                                                            <span aria-hidden="true" class="material-symbols-outlined">check_circle</span>
+                                                            <span>قبول</span>
+                                                        </button>
+                                                    @endif
 
-                                                @if ($reqStatus !== 'pending')
-                                                    <form id="pending-form-{{ $user->id }}"
-                                                          action="{{ route('users.status.pending', $user->id) }}"
-                                                          method="POST"
-                                                          class="hidden">
-                                                        @csrf
-                                                        @method('PATCH')
-                                                    </form>
-                                                    <button type="button"
-                                                            class="btn-action btn-pending"
-                                                            data-action="pending"
-                                                            data-user-name="{{ $user->name }}"
-                                                            data-form-id="pending-form-{{ $user->id }}"
-                                                            onclick="openConfirmModal(this)">
-                                                        <span aria-hidden="true" class="material-symbols-outlined">hourglass_top</span>
-                                                        <span>تعليق</span>
-                                                    </button>
-                                                @endif
+                                                    @if ($reqStatus !== 'pending')
+                                                        <form id="pending-form-{{ $user->id }}"
+                                                              action="{{ route('users.status.pending', $user->id) }}"
+                                                              method="POST"
+                                                              class="hidden">
+                                                            @csrf
+                                                            @method('PATCH')
+                                                        </form>
+                                                        <button type="button"
+                                                                class="btn-action btn-pending"
+                                                                data-action="pending"
+                                                                data-user-name="{{ $user->name }}"
+                                                                data-form-id="pending-form-{{ $user->id }}"
+                                                                onclick="openConfirmModal(this)">
+                                                            <span aria-hidden="true" class="material-symbols-outlined">hourglass_top</span>
+                                                            <span>تعليق</span>
+                                                        </button>
+                                                    @endif
 
-                                                @if ($reqStatus !== 'rejected')
-                                                    <form id="reject-form-{{ $user->id }}"
-                                                          action="{{ route('users.status.rejected', $user->id) }}"
-                                                          method="POST"
-                                                          class="hidden">
-                                                        @csrf
-                                                        @method('PATCH')
-                                                    </form>
-                                                    <button type="button"
-                                                            class="btn-action btn-reject"
-                                                            data-action="rejected"
-                                                            data-user-name="{{ $user->name }}"
-                                                            data-form-id="reject-form-{{ $user->id }}"
-                                                            onclick="openConfirmModal(this)">
-                                                        <span aria-hidden="true" class="material-symbols-outlined">cancel</span>
-                                                        <span>رفض</span>
-                                                    </button>
-                                                @endif
-                                            </div>
+                                                    @if ($reqStatus !== 'rejected')
+                                                        <form id="reject-form-{{ $user->id }}"
+                                                              action="{{ route('users.status.rejected', $user->id) }}"
+                                                              method="POST"
+                                                              class="hidden">
+                                                            @csrf
+                                                            @method('PATCH')
+                                                        </form>
+                                                        <button type="button"
+                                                                class="btn-action btn-reject"
+                                                                data-action="rejected"
+                                                                data-user-name="{{ $user->name }}"
+                                                                data-form-id="reject-form-{{ $user->id }}"
+                                                                onclick="openConfirmModal(this)">
+                                                            <span aria-hidden="true" class="material-symbols-outlined">cancel</span>
+                                                            <span>رفض</span>
+                                                        </button>
+                                                    @endif
+                                                </div>
+                                            @else
+                                                <span class="text-body-sm text-on-surface-variant">للعرض فقط</span>
+                                            @endcan
                                         </td>
                                     </tr>
                                 @empty
@@ -604,7 +539,7 @@
     </div>
 </div>
 
-<!-- نافذة التأكيد المخصصة الموحدة لكل الإجراءات -->
+@canany(['users.block', 'users.delete', 'users.status'])
 <div id="confirm-modal-overlay" class="modal-overlay hidden" onclick="handleModalBackdrop(event)">
     <div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
         <div class="confirm-body">
@@ -621,6 +556,7 @@
         </footer>
     </div>
 </div>
+@endcanany
 
 <script>
     let currentMainTab = '{{ $defaultTab }}';
@@ -628,15 +564,6 @@
     let requestFilter  = 'pending';
     let pendingFormId  = null;
 
-    function toggleSidebar() {
-        const sidebar = document.getElementById('app-sidebar');
-        const backdrop = document.getElementById('sidebar-backdrop');
-        if (!sidebar || !backdrop) return;
-        sidebar.classList.toggle('translate-x-full');
-        backdrop.classList.toggle('hidden');
-    }
-
-    // التنقل بين الواجهتين (التبويب العلوي)
     function switchMainTab(tabName) {
         currentMainTab = tabName;
 
@@ -667,7 +594,6 @@
         }
     }
 
-    // فلترة الواجهة الأولى (إدارة المستخدمين)
     function setManageFilter(status, btn) {
         manageFilter = status;
         document.querySelectorAll('.manage-filter-tab').forEach((t) => t.classList.remove('active'));
@@ -699,7 +625,6 @@
         }
     }
 
-    // فلترة الواجهة الثانية (طلبات التسجيل)
     function setRequestFilter(status, btn) {
         requestFilter = status;
         document.querySelectorAll('.request-filter-tab').forEach((t) => t.classList.remove('active'));
@@ -731,7 +656,6 @@
         }
     }
 
-    // إعدادات نافذة التأكيد المخصصة لكل الإجراءات
     const ACTION_MODALS = {
         block: {
             title: 'تأكيد حظر المستخدم',
@@ -784,6 +708,9 @@
     };
 
     function openConfirmModal(triggerBtn) {
+        const overlay = document.getElementById('confirm-modal-overlay');
+        if (!overlay) return;
+
         const actionType = triggerBtn.dataset.action;
         const userName = triggerBtn.dataset.userName;
         pendingFormId = triggerBtn.dataset.formId;
@@ -801,12 +728,12 @@
         submitBtn.className = `btn-confirm ${cfg.btnClass}`;
         submitBtn.textContent = cfg.btnText;
 
-        document.getElementById('confirm-modal-overlay').classList.remove('hidden');
+        overlay.classList.remove('hidden');
     }
 
     function closeConfirmModal() {
         pendingFormId = null;
-        document.getElementById('confirm-modal-overlay').classList.add('hidden');
+        document.getElementById('confirm-modal-overlay')?.classList.add('hidden');
     }
 
     function executeConfirmedAction() {
@@ -825,7 +752,6 @@
         if (e.key === 'Escape') closeConfirmModal();
     });
 
-    // تهيئة الفلاتر عند تحميل الصفحة
     document.addEventListener('DOMContentLoaded', () => {
         filterManageUsers();
         filterRequestUsers();

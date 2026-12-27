@@ -7,8 +7,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
     <link href="{{ asset('css/attachments.css') }}" rel="stylesheet"/>
+    <link href="{{ asset('css/theme-moad-hex.css') }}" rel="stylesheet"/>
 </head>
-<body class="bg-surface text-on-surface font-body min-h-screen">
+<body class="bg-surface text-on-surface font-body" style="min-height: 100vh;">
 
 @php
     $authUser = auth('superAdmin')->user()
@@ -24,58 +25,10 @@
     $openAddCard = $errors->createAttachment->any();
 @endphp
 
-<div class="min-h-screen flex flex-col lg:flex-row">
-    <div class="fixed inset-0 bg-scrim/50 z-40 hidden lg:hidden" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+<div class="flex flex-col lg:flex-row" style="min-height: 100vh;">
+    @include('partials.sidebar')
 
-    <!-- القائمة الجانبية -->
-    <aside class="fixed lg:static inset-y-0 right-0 z-50 w-64 shrink-0 bg-primary text-on-primary min-h-screen flex flex-col justify-between transition-transform duration-surface-enter translate-x-full lg:translate-x-0" id="app-sidebar">
-        <div class="flex flex-col">
-            <div class="h-16 px-gutter-md border-b border-primary-container flex items-center justify-between gap-gutter-sm">
-                <div class="flex items-center gap-gutter-sm">
-                    <div class="w-9 h-9 rounded bg-secondary text-on-secondary flex items-center justify-center shrink-0">
-                        <span aria-hidden="true" class="material-symbols-outlined text-headline-md">account_balance</span>
-                    </div>
-                    <div class="flex flex-col">
-                        <span class="font-headline text-title-md text-on-primary leading-tight">منصة الثقافة المؤسسية</span>
-                        <span class="font-mono text-label-sm text-inverse-primary">Institutional Culture Hub</span>
-                    </div>
-                </div>
-                <button aria-label="إغلاق القائمة" class="lg:hidden text-on-primary p-1 rounded hover:bg-primary-container" onclick="toggleSidebar()" type="button">
-                    <span aria-hidden="true" class="material-symbols-outlined">close</span>
-                </button>
-            </div>
-            <div class="px-gutter-md py-gutter-sm border-b border-primary-container bg-primary-container/50">
-                <div class="flex items-center justify-between text-on-primary-container">
-                    <span class="font-label text-label-sm">النطاق: إدارة الثقافة المؤسسية</span>
-                    <span aria-hidden="true" class="material-symbols-outlined text-label-lg">corporate_fare</span>
-                </div>
-            </div>
-            <nav aria-label="القائمة الرئيسية" class="p-gutter-sm flex flex-col gap-gutter-xs">
-                <a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors font-label text-label-lg" href="{{ route('index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">dashboard</span>
-                    <span>لوحة التحكم الرئيسية</span>
-                </a>
-                <a class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors font-label text-label-lg" href="{{ route('talent.index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">groups</span>
-                    <span>بنك الكفاءات</span>
-                </a>
-                <a aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg" href="{{ route('attachments.index') }}">
-                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">perm_media</span>
-                    <span>الاستوديو الإعلامي</span>
-                </a>
-            </nav>
-        </div>
-        <div class="p-gutter-md border-t border-primary-container">
-            <div class="flex items-center justify-between text-on-primary-container">
-                <span class="font-mono text-label-sm">v2.4 • Enterprise</span>
-                <span class="font-label text-label-sm">قاعدة سرية محمية</span>
-            </div>
-        </div>
-    </aside>
-
-    <!-- العمود الرئيسي -->
     <div class="flex-1 flex flex-col min-w-0">
-        <!-- الشريط العلوي -->
         <header class="sticky top-0 z-30 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
             <div class="flex items-center gap-gutter-md flex-1">
                 <button aria-label="فتح القائمة الجانبية" class="lg:hidden p-2 rounded border border-outline-variant text-on-surface hover:bg-surface-container-low" onclick="toggleSidebar()" type="button">
@@ -108,9 +61,7 @@
             </div>
         </header>
 
-        <!-- المحتوى الرئيسي -->
         <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
-            <!-- عنوان الصفحة وزر الإضافة -->
             <section class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
                 <div>
                     <nav aria-label="مسار الصفحة" class="font-label text-label-md text-on-surface-variant">
@@ -128,7 +79,6 @@
                 </button>
             </section>
 
-            <!-- رسائل النجاح والأخطاء -->
             @if (session('success'))
                 <div class="alert-success" role="alert">
                     <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">check_circle</span>
@@ -147,7 +97,6 @@
                 </div>
             @endif
 
-            <!-- جدول الميديا والمرفقات -->
             <section class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
                 <div class="p-gutter-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-gutter-md">
                     <div class="flex items-center gap-gutter-sm">
@@ -170,7 +119,6 @@
                         <tbody id="media-table-body">
                             @forelse ($attachments as $attachment)
                                 <tr class="media-row" data-id="{{ $attachment->id }}">
-                                    <!-- عمود الاسم -->
                                     <td>
                                         <span class="view-mode font-label text-on-surface font-semibold" data-field="name">
                                             {{ $attachment->name }}
@@ -186,7 +134,6 @@
                                         />
                                     </td>
 
-                                    <!-- عمود التفاصيل -->
                                     <td>
                                         <span class="view-mode text-body-sm text-on-surface-variant" data-field="details">
                                             {{ $attachment->details ?: '—' }}
@@ -202,7 +149,6 @@
                                         />
                                     </td>
 
-                                    <!-- عمود رابط درايف (معاينة + تحميل مباشر) -->
                                     <td>
                                         <div class="view-mode drive-actions">
                                             <a href="{{ $attachment->drive_url }}"
@@ -214,7 +160,7 @@
                                                 <span>معاينة</span>
                                             </a>
 
-                                            <a href="{{ $attachment->download_url }}"
+                                            <a href="{{ $attachment->download_url ?? $attachment->drive_url }}"
                                                target="_blank"
                                                rel="noopener noreferrer"
                                                class="drive-download-link"
@@ -237,56 +183,57 @@
                                         />
                                     </td>
 
-                                    <!-- عمود الإجراءات -->
                                     <td>
-                                        <!-- فورم التحديث المخفي المرتبط بحقول السطر -->
-                                        <form id="edit-form-{{ $attachment->id }}"
-                                              action="{{ route('attachments.update', $attachment->id) }}"
-                                              method="POST"
-                                              class="hidden">
-                                            @csrf
-                                            @method('PUT')
-                                        </form>
+    @canany(['attachments.edit', 'attachments.delete'])
+        @can('attachments.edit')
+            <form id="edit-form-{{ $attachment->id }}"
+                  action="{{ route('attachments.update', $attachment->id) }}"
+                  method="POST"
+                  class="hidden">
+                @csrf
+                @method('PUT')
+            </form>
+        @endcan
 
-                                        <!-- أزرار الوضع العادي: تعديل + حذف -->
-                                        <div class="view-mode actions-group">
-                                            <button type="button"
-                                                    onclick="enableRowEdit({{ $attachment->id }})"
-                                                    class="btn-action btn-edit">
-                                                <span aria-hidden="true" class="material-symbols-outlined">edit</span>
-                                                <span>تعديل</span>
-                                            </button>
+        <div class="view-mode actions-group">
+            @can('attachments.edit')
+                <button type="button" onclick="enableRowEdit({{ $attachment->id }})" class="btn-action btn-edit">
+                    <span aria-hidden="true" class="material-symbols-outlined">edit</span>
+                    <span>تعديل</span>
+                </button>
+            @endcan
 
-                                            <form action="{{ route('attachments.destroy', $attachment->id) }}"
-                                                  method="POST"
-                                                  onsubmit="return confirm('هل أنت متأكد من حذف هذا الملف؟');"
-                                                  class="inline-flex">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="btn-action btn-delete">
-                                                    <span aria-hidden="true" class="material-symbols-outlined">delete</span>
-                                                    <span>حذف</span>
-                                                </button>
-                                            </form>
-                                        </div>
+            @can('attachments.delete')
+                <form action="{{ route('attachments.destroy', $attachment->id) }}"
+                      method="POST"
+                      onsubmit="return confirm('هل أنت متأكد من حذف هذا الملف؟');"
+                      class="inline-flex">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn-action btn-delete">
+                        <span aria-hidden="true" class="material-symbols-outlined">delete</span>
+                        <span>حذف</span>
+                    </button>
+                </form>
+            @endcan
+        </div>
 
-                                        <!-- أزرار وضع التعديل: حفظ + إلغاء -->
-                                        <div class="edit-mode hidden actions-group">
-                                            <button type="submit"
-                                                    form="edit-form-{{ $attachment->id }}"
-                                                    class="btn-action btn-save">
-                                                <span aria-hidden="true" class="material-symbols-outlined">check</span>
-                                                <span>حفظ</span>
-                                            </button>
-
-                                            <button type="button"
-                                                    onclick="cancelRowEdit({{ $attachment->id }})"
-                                                    class="btn-action btn-cancel">
-                                                <span aria-hidden="true" class="material-symbols-outlined">close</span>
-                                                <span>إلغاء</span>
-                                            </button>
-                                        </div>
-                                    </td>
+        @can('attachments.edit')
+            <div class="edit-mode hidden actions-group">
+                <button type="submit" form="edit-form-{{ $attachment->id }}" class="btn-action btn-save">
+                    <span aria-hidden="true" class="material-symbols-outlined">check</span>
+                    <span>حفظ</span>
+                </button>
+                <button type="button" onclick="cancelRowEdit({{ $attachment->id }})" class="btn-action btn-cancel">
+                    <span aria-hidden="true" class="material-symbols-outlined">close</span>
+                    <span>إلغاء</span>
+                </button>
+            </div>
+        @endcan
+    @else
+        <span class="text-body-sm text-on-surface-variant">—</span>
+    @endcanany
+</td>
                                 </tr>
                             @empty
                                 <tr id="empty-initial-row">
@@ -305,7 +252,6 @@
     </div>
 </div>
 
-<!-- كارد الإضافة الصغير -->
 <div id="add-media-overlay"
      class="modal-overlay {{ $openAddCard ? '' : 'hidden' }}"
      onclick="handleOverlayClick(event)">
@@ -380,14 +326,6 @@
 </div>
 
 <script>
-    function toggleSidebar() {
-        const sidebar = document.getElementById('app-sidebar');
-        const backdrop = document.getElementById('sidebar-backdrop');
-        if (!sidebar || !backdrop) return;
-        sidebar.classList.toggle('translate-x-full');
-        backdrop.classList.toggle('hidden');
-    }
-
     function openAddCard() {
         const overlay = document.getElementById('add-media-overlay');
         overlay.classList.remove('hidden');
@@ -396,8 +334,7 @@
     }
 
     function closeAddCard() {
-        const overlay = document.getElementById('add-media-overlay');
-        overlay.classList.add('hidden');
+        document.getElementById('add-media-overlay')?.classList.add('hidden');
     }
 
     function handleOverlayClick(event) {
