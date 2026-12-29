@@ -14,7 +14,7 @@ class SuperAdminSeeder extends Seeder
             ['email' => 'superadmin@sy.com'],
             [
                 'name'     => 'مدير النظام',
-                'password' => Hash::make('Admin@12345'),
+                'password' => Hash::make('password1'),
             ]
         );
     }

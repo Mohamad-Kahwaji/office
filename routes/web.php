@@ -3,6 +3,8 @@
 use App\Http\Controllers\Admin_managementController;
 use App\Http\Controllers\AttachmentController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DirectorateController;
 use App\Http\Controllers\MonthlyReportController;
 use App\Http\Controllers\PersonalController;
@@ -15,7 +17,6 @@ use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\SkillsController;
 use App\Http\Controllers\SpecializationController;
 use App\Http\Controllers\StatususerController;
-use App\Http\Controllers\SuperAdminController;
 use App\Http\Controllers\TalentController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\User_managementController;
@@ -36,6 +37,17 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
 
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->name('register.post');
+
+// استعادة كلمة المرور عبر رمز التحقق (OTP)
+Route::get('/forgot-password', [ForgotPasswordController::class, 'showForgotForm'])->name('password.request');
+Route::post('/forgot-password', [ForgotPasswordController::class, 'sendOtp'])
+    ->middleware('throttle:5,1')
+    ->name('password.sendOtp');
+
+Route::get('/reset-password', [ForgotPasswordController::class, 'showResetForm'])->name('password.reset.form');
+Route::post('/reset-password', [ForgotPasswordController::class, 'resetPassword'])
+    ->middleware('throttle:10,1')
+    ->name('password.update');
 
 Route::get('/account/pending', function () {
     $user = auth('user')->user();
@@ -59,7 +71,8 @@ Route::get('/account/pending', function () {
 Route::middleware('auth:superAdmin,admin,user')->group(function () {
     // تسجيل الخروج ولوحة التحكم (متاحة لكل مسجّل دخول)
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-    Route::get('/index', [SuperAdminController::class, 'index'])->name('index');
+    Route::get('/index', [DashboardController::class, 'index'])->name('index');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // الملف الشخصي (متاح لكل مسجّل دخول)
     Route::prefix('profile')->name('profile.')->group(function () {

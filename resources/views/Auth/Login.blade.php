@@ -68,9 +68,14 @@
                        @checked(old('remember'))/>
                 <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">تذكرني على هذا الجهاز</span>
             </label>
-            <a class="font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md" href="#forgot-password" onclick="showResetNote(event)">نسيت كلمة المرور؟</a>
-        </div>
+<a class="font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md" href="{{ route('password.request') }}">نسيت كلمة المرور؟</a>        </div>
 
+
+    @if (session('success'))
+        <div class="p-gutter-sm rounded font-body text-body-sm" role="alert" style="background-color: #e6f4ea; color: #137333; border: 1px solid #b7dfbf;">
+            {{ session('success') }}
+        </div>
+    @endif
         @if ($errors->any())
             <div class="p-gutter-sm rounded bg-error-container text-on-error-container font-body text-body-sm" id="login-error" role="alert">
                 @foreach ($errors->all() as $error)

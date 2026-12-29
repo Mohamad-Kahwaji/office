@@ -14,13 +14,40 @@ class TalentController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $talents = Talent::with(['qualification', 'specialization', 'skill', 'directorate'])
-            ->latest()
-            ->get();
+        $query = Talent::with(['qualification', 'specialization', 'skill', 'directorate']);
 
-        return view('TalentBank', compact('talents'));
+        if ($request->filled('status')) {
+            $query->where('status', $request->string('status'));
+        }
+
+        if ($request->filled('directorate_id')) {
+            $query->where('directorate_id', $request->integer('directorate_id'));
+        }
+
+        if ($request->filled('q')) {
+            $q = trim((string) $request->input('q'));
+            $query->where(function ($sub) use ($q) {
+                $sub->where('full_name', 'like', "%{$q}%")
+                    ->orWhereHas('qualification', fn($r) => $r->where('name', 'like', "%{$q}%"))
+                    ->orWhereHas('specialization', fn($r) => $r->where('name', 'like', "%{$q}%"))
+                    ->orWhereHas('skill', fn($r) => $r->where('name', 'like', "%{$q}%"))
+                    ->orWhereHas('directorate', fn($r) => $r->where('name', 'like', "%{$q}%"));
+            });
+        }
+
+        $talents = $query->latest()->get();
+        $directorates = Directorate::orderBy('name')->get();
+
+        $counts = [
+            'total'        => Talent::count(),
+            'new'          => Talent::where('status', 'new')->count(),
+            'under_review' => Talent::where('status', 'under_review')->count(),
+            'accept'       => Talent::where('status', 'accept')->count(),
+        ];
+
+        return view('TalentBank', compact('talents', 'directorates', 'counts'));
     }
 
     /**

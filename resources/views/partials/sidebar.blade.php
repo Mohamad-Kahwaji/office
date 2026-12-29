@@ -216,3 +216,4 @@
         };
     }
 </script>
+<script src="{{ asset('js/live-sync.js') }}"></script>

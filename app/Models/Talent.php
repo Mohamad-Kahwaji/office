@@ -10,7 +10,7 @@ class Talent extends Model
     protected $table = 'talent'; // غيّرها إلى 'talents' إذا كان اسم الجدول بالجمع في الـ Migration
 
     protected $fillable = [
-        'name',
+        'full_name',
         'email',
         'phone',
         'directorate_id',

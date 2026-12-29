@@ -1,3 +1,14 @@
+@php
+    $authUser ??= auth('superAdmin')->user()
+        ?? auth('admin')->user()
+        ?? auth('user')->user();
+
+    $roleLabel ??= match (true) {
+        auth('superAdmin')->check() => 'مدير النظام',
+        auth('admin')->check()      => 'مشرف',
+        default                     => 'مستخدم',
+    };
+@endphp
 <!DOCTYPE html>
 <html dir="rtl" lang="ar">
 <head>
